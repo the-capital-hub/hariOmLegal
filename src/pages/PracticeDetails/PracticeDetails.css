@@ -1,0 +1,841 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ========================================
+   DESIGN SYSTEM
+======================================== */
+
+:root {
+  --practice-ink: #211f1e;
+  --practice-cream: #f6f3ee;
+  --practice-white: #ffffff;
+  --practice-red: #cf3329;
+  --practice-red-dark: #a92119;
+  --practice-muted: #68615c;
+  --practice-border: #e5ddd5;
+  --practice-soft-red: #f8eae5;
+  --practice-surface: #fffaf6;
+  --practice-shadow: 0 12px 35px rgba(33, 31, 30, 0.07);
+  --practice-transition: 0.3s ease;
+}
+
+.practice-detail-page {
+  width: 100%;
+  overflow: hidden;
+  color: var(--practice-ink);
+  background: var(--practice-cream);
+  font-family: "DM Sans", sans-serif;
+}
+
+.practice-detail-page *,
+.practice-detail-page *::before,
+.practice-detail-page *::after {
+  box-sizing: border-box;
+}
+
+.practice-detail-page h1,
+.practice-detail-page h2,
+.practice-detail-page h3 {
+  font-family: "Playfair Display", serif;
+}
+
+.practice-detail-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.practice-detail-page img {
+  max-width: 100%;
+}
+
+.practice-container {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* ========================================
+   COMMON ELEMENTS
+======================================== */
+
+.practice-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--practice-red);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.practice-line {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 15px 0;
+  border-radius: 5px;
+  background: var(--practice-red);
+}
+
+.practice-section-heading {
+  margin-bottom: 25px;
+}
+
+.practice-section-heading .practice-eyebrow {
+  margin-bottom: 7px;
+}
+
+.practice-section-heading h2,
+.practice-overview-content h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.practice-button {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 12px 21px;
+  border: 1px solid var(--practice-red);
+  border-radius: 5px;
+  background: var(--practice-red);
+  color: var(--practice-white);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background var(--practice-transition),
+    border-color var(--practice-transition),
+    transform var(--practice-transition),
+    box-shadow var(--practice-transition);
+}
+
+.practice-button:hover {
+  border-color: var(--practice-red-dark);
+  background: var(--practice-red-dark);
+  color: var(--practice-white);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(207, 51, 41, 0.2);
+}
+
+.practice-button svg {
+  flex-shrink: 0;
+  transition: transform var(--practice-transition);
+}
+
+.practice-button:hover svg {
+  transform: translateX(4px);
+}
+
+.practice-button:focus-visible,
+.practice-breadcrumb a:focus-visible {
+  outline: 3px solid rgba(207, 51, 41, 0.4);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.practice-hero {
+  position: relative;
+  min-height: 365px;
+  display: flex;
+  align-items: center;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--practice-white);
+}
+
+.practice-hero > .practice-container {
+  position: relative;
+  z-index: 1;
+  padding-top: 32px;
+  padding-bottom: 38px;
+}
+
+.practice-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 29px;
+  color: #e9e2dc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.practice-breadcrumb a {
+  color: #e9e2dc;
+  transition: color var(--practice-transition);
+}
+
+.practice-breadcrumb a:hover {
+  color: #f27b70;
+}
+
+.practice-breadcrumb svg {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.practice-breadcrumb span {
+  color: #f27b70;
+}
+
+.practice-hero-copy {
+  max-width: 650px;
+}
+
+.practice-hero .practice-eyebrow {
+  color: #ef827a;
+}
+
+.practice-hero h1 {
+  margin: 0;
+  font-size: clamp(37px, 5vw, 59px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.7px;
+}
+
+.practice-hero .practice-line {
+  margin: 18px 0;
+}
+
+.practice-hero-copy > p {
+  max-width: 530px;
+  margin: 0;
+  color: #eee8e3;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.practice-hero-actions {
+  display: flex;
+  margin-top: 24px;
+}
+
+/* ========================================
+   EXPERIENCE HIGHLIGHTS
+======================================== */
+
+.practice-highlights {
+  border-bottom: 1px solid var(--practice-border);
+  background: #fffaf5;
+}
+
+.practice-highlight-grid {
+  min-height: 94px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.practice-highlight {
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 12px 16px;
+  border-right: 1px solid var(--practice-border);
+}
+
+.practice-highlight:last-child {
+  border-right: 0;
+}
+
+.practice-highlight-icon {
+  flex-shrink: 0;
+  color: var(--practice-red);
+}
+
+.practice-highlight h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.practice-highlight p {
+  margin: 0;
+  color: var(--practice-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   OVERVIEW SECTION
+======================================== */
+
+.practice-overview {
+  padding: 42px 0;
+}
+
+.practice-overview-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 46px;
+  align-items: center;
+}
+
+.practice-overview-image {
+  position: relative;
+  min-width: 0;
+  padding: 10px 0 0 10px;
+}
+
+.practice-overview-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 310px;
+  display: block;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #e9e2dc;
+  box-shadow: var(--practice-shadow);
+}
+
+.practice-image-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-top: 8px solid var(--practice-red);
+  border-left: 8px solid var(--practice-red);
+  border-radius: 9px 0 0;
+}
+
+.practice-overview-content {
+  min-width: 0;
+}
+
+.practice-overview-content h2 {
+  max-width: 560px;
+}
+
+.practice-overview-content > p {
+  margin: 0;
+  color: #514b47;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.practice-overview-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.practice-overview-points > div {
+  min-width: 0;
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--practice-border);
+  border-radius: 7px;
+  background: #fffaf6;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition:
+    border-color var(--practice-transition),
+    transform var(--practice-transition),
+    background var(--practice-transition);
+}
+
+.practice-overview-points > div:hover {
+  border-color: #d9aaa3;
+  background: var(--practice-white);
+  transform: translateY(-3px);
+}
+
+.practice-overview-points svg {
+  flex-shrink: 0;
+  color: var(--practice-red);
+}
+
+/* ========================================
+   SERVICES SECTION
+======================================== */
+
+.practice-services {
+  padding: 15px 0 43px;
+}
+
+.practice-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.practice-service-card {
+  min-width: 0;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid var(--practice-border);
+  border-radius: 9px;
+  background: #fffaf6;
+  transition:
+    border-color var(--practice-transition),
+    background var(--practice-transition),
+    transform var(--practice-transition),
+    box-shadow var(--practice-transition);
+}
+
+.practice-service-card:hover {
+  border-color: var(--practice-red);
+  background: var(--practice-white);
+  transform: translateY(-4px);
+  box-shadow: var(--practice-shadow);
+}
+
+.practice-service-icon {
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--practice-red);
+  background: var(--practice-soft-red);
+  transition:
+    color var(--practice-transition),
+    background var(--practice-transition);
+}
+
+.practice-service-card:hover .practice-service-icon {
+  color: var(--practice-white);
+  background: var(--practice-red);
+}
+
+.practice-service-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.practice-service-content h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.practice-service-content p {
+  margin: 0;
+  color: var(--practice-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.practice-card-arrow {
+  flex-shrink: 0;
+  color: var(--practice-red);
+  transition: transform var(--practice-transition);
+}
+
+.practice-service-card:hover .practice-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ========================================
+   APPROACH SECTION
+======================================== */
+
+.practice-approach {
+  padding: 39px 0 43px;
+  border-top: 1px solid var(--practice-border);
+  border-bottom: 1px solid var(--practice-border);
+  background: #fffaf6;
+}
+
+.practice-approach .practice-section-heading {
+  margin-bottom: 27px;
+}
+
+.practice-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.practice-approach-item {
+  min-width: 0;
+  position: relative;
+  text-align: center;
+}
+
+.practice-approach-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  border: 1px solid #dfc9bf;
+  border-radius: 50%;
+  color: var(--practice-red);
+  background: var(--practice-white);
+  transition:
+    color var(--practice-transition),
+    background var(--practice-transition),
+    border-color var(--practice-transition),
+    transform var(--practice-transition);
+}
+
+.practice-approach-item:hover .practice-approach-icon {
+  border-color: var(--practice-red);
+  color: var(--practice-white);
+  background: var(--practice-red);
+  transform: translateY(-4px);
+}
+
+.practice-approach-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.practice-approach-item p {
+  margin: 0;
+  color: var(--practice-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ========================================
+   FINAL CTA SECTION
+======================================== */
+
+.practice-final-cta {
+  position: relative;
+  color: var(--practice-white);
+  background-color: var(--practice-ink);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.practice-cta-inner {
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.practice-cta-content {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.practice-cta-accent {
+  width: 4px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--practice-red);
+}
+
+.practice-cta-content h2 {
+  margin: 0 0 7px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.practice-cta-content p {
+  max-width: 650px;
+  margin: 0;
+  color: #ded8d2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.practice-final-cta .practice-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+  .practice-container {
+    width: min(100% - 48px, 1200px);
+  }
+
+  .practice-overview-grid {
+    gap: 30px;
+  }
+
+  .practice-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practice-approach-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 27px;
+  }
+
+  .practice-highlight {
+    padding-inline: 10px;
+    gap: 10px;
+  }
+}
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 768px) {
+  .practice-hero {
+    min-height: 350px;
+  }
+
+  .practice-highlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .practice-highlight {
+    justify-content: flex-start;
+    border-right: 0;
+  }
+
+  .practice-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .practice-overview-image img {
+    height: 300px;
+  }
+
+  .practice-overview-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .practice-cta-inner {
+    min-height: 150px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+  .practice-container {
+    width: calc(100% - 32px);
+  }
+
+  .practice-hero {
+    min-height: 390px;
+    background-position: 65% center;
+  }
+
+  .practice-hero > .practice-container {
+    padding-top: 25px;
+    padding-bottom: 30px;
+  }
+
+  .practice-breadcrumb {
+    gap: 7px;
+    margin-bottom: 25px;
+    font-size: 12px;
+  }
+
+  .practice-hero h1 {
+    font-size: clamp(35px, 9vw, 43px);
+    line-height: 1.15;
+  }
+
+  .practice-hero-copy > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .practice-overview {
+    padding: 30px 0;
+  }
+
+  .practice-overview-image img {
+    height: 245px;
+  }
+
+  .practice-overview-content h2,
+  .practice-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .practice-overview-content > p {
+    font-size: 13px;
+  }
+
+  .practice-overview-points {
+    gap: 8px;
+  }
+
+  .practice-overview-points > div {
+    min-height: 83px;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .practice-services {
+    padding: 10px 0 32px;
+  }
+
+  .practice-service-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .practice-service-card {
+    min-height: 105px;
+    padding: 14px;
+  }
+
+  .practice-service-content h3 {
+    font-size: 15px;
+  }
+
+  .practice-approach {
+    padding: 30px 0 35px;
+  }
+
+  .practice-approach-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px 12px;
+  }
+
+  .practice-approach-icon {
+    width: 53px;
+    height: 53px;
+  }
+
+  .practice-approach-item h3 {
+    font-size: 13px;
+  }
+
+  .practice-approach-item p {
+    font-size: 12px;
+  }
+
+  .practice-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 27px;
+    padding-bottom: 27px;
+  }
+
+  .practice-cta-content {
+    gap: 14px;
+  }
+
+  .practice-cta-content h2 {
+    font-size: 22px;
+  }
+
+  .practice-cta-content p {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 420px) {
+  .practice-container {
+    width: calc(100% - 28px);
+  }
+
+  .practice-hero {
+    min-height: 370px;
+  }
+
+  .practice-hero h1 {
+    font-size: 35px;
+  }
+
+  .practice-highlight {
+    gap: 9px;
+    padding: 10px 7px;
+  }
+
+  .practice-highlight-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .practice-highlight h3 {
+    font-size: 14px;
+  }
+
+  .practice-highlight p {
+    font-size: 12px;
+  }
+
+  .practice-overview-points {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-overview-points > div {
+    min-height: 60px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .practice-approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practice-button {
+    min-height: 45px;
+    padding: 11px 16px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-detail-page *,
+  .practice-detail-page *::before,
+  .practice-detail-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

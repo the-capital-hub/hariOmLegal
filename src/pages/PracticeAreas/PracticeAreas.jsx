@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,9 +11,11 @@ import {
   Scale,
   FileText,
 } from "lucide-react";
+
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import "./PracticeAreas.css";
+
 import image1 from "../../assets/practiceimages/constitutional-law.png";
 import image2 from "../../assets/practiceimages/civil-law.png";
 import image3 from "../../assets/practiceimages/criminal-law.png";
@@ -21,9 +24,11 @@ import image5 from "../../assets/practiceimages/property-law.png";
 import image6 from "../../assets/practiceimages/family-law.png";
 import image7 from "../../assets/practiceimages/dispute-resolution.png";
 import image8 from "../../assets/practiceimages/compliance.png";
+
 const practices = [
   {
     number: "01",
+    slug: "constitutional-law",
     title: "Constitutional Law",
     description:
       "Advice and representation on constitutional rights, governance and public law matters.",
@@ -33,6 +38,7 @@ const practices = [
   },
   {
     number: "02",
+    slug: "civil-law",
     title: "Civil Law",
     description:
       "Dispute resolution, property matters, contracts and other civil litigation.",
@@ -42,6 +48,7 @@ const practices = [
   },
   {
     number: "03",
+    slug: "criminal-law",
     title: "Criminal Law",
     description:
       "Defence and representation in criminal proceedings at all stages.",
@@ -51,6 +58,7 @@ const practices = [
   },
   {
     number: "04",
+    slug: "corporate-commercial-law",
     title: "Corporate & Commercial Law",
     description:
       "Advisory on business setup, contracts, compliance and commercial transactions.",
@@ -60,6 +68,7 @@ const practices = [
   },
   {
     number: "05",
+    slug: "real-estate-property-law",
     title: "Real Estate & Property Law",
     description:
       "Advisory and dispute resolution on property transactions, title and related matters.",
@@ -69,6 +78,7 @@ const practices = [
   },
   {
     number: "06",
+    slug: "family-law",
     title: "Family Law",
     description:
       "Guidance on matrimonial matters, divorce, child custody, succession and inheritance.",
@@ -78,6 +88,7 @@ const practices = [
   },
   {
     number: "07",
+    slug: "dispute-resolution",
     title: "Dispute Resolution",
     description:
       "Representation before courts, tribunals and alternative dispute resolution forums.",
@@ -87,6 +98,7 @@ const practices = [
   },
   {
     number: "08",
+    slug: "regulatory-compliance",
     title: "Regulatory & Compliance",
     description:
       "Advisory on regulatory requirements, legal compliance and risk management.",
@@ -94,9 +106,9 @@ const practices = [
     image: image8,
     alt: "Legal compliance books",
   },
-
   {
     number: "09",
+    slug: "supreme-court-litigation-slps",
     title: "Supreme Court Litigation & SLPs",
     description:
       "Supreme Court litigation, Special Leave Petitions, constitutional issues and challenges to judgments and orders.",
@@ -136,8 +148,15 @@ const steps = [
 export default function PracticeAreas() {
   return (
     <main className="hol-practice">
-      {/* Hero */}
-      <motion.section className="pa-hero" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+
+      {/* Hero Section */}
+      <motion.section
+        className="pa-hero"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-hero-image" />
         <div className="pa-hero-overlay" />
 
@@ -172,11 +191,19 @@ export default function PracticeAreas() {
         <div className="pa-hero-index">03 / PRACTICE AREAS</div>
       </motion.section>
 
-      {/* Expertise introduction */}
-      <motion.section className="pa-intro" id="pa-expertise" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+      {/* Expertise Introduction */}
+      <motion.section
+        className="pa-intro"
+        id="pa-expertise"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-intro-label">
           <span className="pa-kicker">01 / OUR EXPERTISE</span>
           <span className="pa-intro-rule" />
+
           <p>
             PRACTICAL
             <br />
@@ -211,8 +238,14 @@ export default function PracticeAreas() {
         </div>
       </motion.section>
 
-      {/* Practice cards */}
-      <motion.section className="pa-cards-section" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+      {/* Practice Cards */}
+      <motion.section
+        className="pa-cards-section"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-cards-grid">
           {practices.map((practice) => {
             const Icon = practice.icon;
@@ -220,34 +253,51 @@ export default function PracticeAreas() {
             return (
               <motion.article
                 className="pa-card"
-                key={practice.number}
+                key={practice.slug}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: (Number(practice.number) % 4) * 0.06, ease: "easeOut" }}
+                transition={{
+                  duration: 0.45,
+                  delay: (Number(practice.number) % 4) * 0.06,
+                  ease: "easeOut",
+                }}
               >
-                <div className="pa-card-content">
-                  <div className="pa-card-top">
-                    <span className="pa-card-number">{practice.number}</span>
+                <Link
+                  to={`/practice-areas/${practice.slug}`}
+                  className="pa-card-link"
+                  aria-label={`Explore ${practice.title}`}
+                >
+                  <div className="pa-card-content">
+                    <div className="pa-card-top">
+                      <span className="pa-card-number">
+                        {practice.number}
+                      </span>
 
-                    <Icon
-                      className="pa-card-icon"
-                      size={27}
-                      strokeWidth={1.35}
-                    />
+                      <Icon
+                        className="pa-card-icon"
+                        size={27}
+                        strokeWidth={1.35}
+                      />
 
-                    <span className="pa-card-arrow">
-                      <ArrowUpRight size={15} />
-                    </span>
+                      <span className="pa-card-arrow">
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </div>
+
+                    <h3>{practice.title}</h3>
+
+                    <p>{practice.description}</p>
                   </div>
 
-                  <h3>{practice.title}</h3>
-                  <p>{practice.description}</p>
-                </div>
-
-                <div className="pa-card-image-wrap">
-                  <img src={practice.image} alt={practice.alt} loading="lazy" />
-                </div>
+                  <div className="pa-card-image-wrap">
+                    <img
+                      src={practice.image}
+                      alt={practice.alt}
+                      loading="lazy"
+                    />
+                  </div>
+                </Link>
               </motion.article>
             );
           })}
@@ -255,10 +305,21 @@ export default function PracticeAreas() {
       </motion.section>
 
       {/* Supreme Court Litigation and SLPs */}
-      <motion.section className="pa-slp-section" id="supreme-court-slps" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+      <motion.section
+        className="pa-slp-section"
+        id="supreme-court-slps"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-slp-label">
-          <span className="pa-kicker">03 / SUPREME COURT PRACTICE</span>
+          <span className="pa-kicker">
+            03 / SUPREME COURT PRACTICE
+          </span>
+
           <span className="pa-intro-rule" />
+
           <p>
             SUPREME COURT
             <br />
@@ -300,11 +361,19 @@ export default function PracticeAreas() {
         </div>
       </motion.section>
 
-      {/* How we work */}
-      <motion.section className="pa-process" id="pa-approach" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+      {/* How We Work */}
+      <motion.section
+        className="pa-process"
+        id="pa-approach"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-process-label">
           <span className="pa-kicker">02 / OUR APPROACH</span>
           <span className="pa-intro-rule" />
+
           <p>
             CLEAR PROCESS
             <br />
@@ -317,7 +386,10 @@ export default function PracticeAreas() {
             <h2>
               How <em>We Work.</em>
             </h2>
-            <p>A structured and client focused approach to every matter.</p>
+
+            <p>
+              A structured and client focused approach to every matter.
+            </p>
           </div>
 
           <div className="pa-steps">
@@ -328,10 +400,15 @@ export default function PracticeAreas() {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: index * 0.07, ease: "easeOut" }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.07,
+                  ease: "easeOut",
+                }}
               >
                 <div className="pa-step-top">
                   <span>{step.number}</span>
+
                   {index !== steps.length - 1 && (
                     <span className="pa-step-line">
                       <ArrowRight size={14} />
@@ -348,7 +425,14 @@ export default function PracticeAreas() {
       </motion.section>
 
       {/* Consultation CTA */}
-      <motion.section className="pa-cta" id="pa-contact" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+      <motion.section
+        className="pa-cta"
+        id="pa-contact"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
         <div className="pa-cta-image" />
         <div className="pa-cta-overlay" />
 

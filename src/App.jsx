@@ -15,6 +15,7 @@ import ScrollEffects from "./components/ScrollAnimation/ScrollEffects";
 import OurTeam from "./pages/Team/OurTeam";
 import DisclaimerModal from "./components/DisclaimerModal/DisclaimerModal";
 import WhatsAppFloat from "./components/WhatsAppFloat/WhatsAppFloat";
+import PracticeDetails from "./pages/PracticeDetails/PracticeDetails";
 
 function App() {
   return (
@@ -29,6 +30,10 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
                 <Route path="/practice-areas" element={<PracticeAreas />} />
+                <Route
+  path="/practice-areas/:slug"
+  element={<PracticeDetails />}
+/>
                 <Route path="/approach" element={<Approach />} />
                 <Route path="/offices" element={<Offices />} />
                 <Route path="/contact" element={<Contact />} />

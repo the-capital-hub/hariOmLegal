@@ -140,7 +140,7 @@ export default function OurTeam() {
 
           <div className="team-hero-actions">
             <a
-              href="#team-directory"
+              href="/contact"
               className="team-primary-button"
             >
               Meet the team
@@ -221,7 +221,11 @@ export default function OurTeam() {
                 key={item.title}
               >
                 <div className="team-principle-top">
-                  <Icon size={23} strokeWidth={1.5} />
+                  
+                     <Icon size={23} strokeWidth={1.5} />
+
+                  
+                 
                   <span>{item.number}</span>
                 </div>
 
@@ -326,7 +330,10 @@ export default function OurTeam() {
                   className="team-member-image-arrow"
                   aria-hidden="true"
                 >
+                  <a href="/contact">
                   <ArrowUpRight size={18} />
+                  </a>
+                  
                 </span>
               </div>
 

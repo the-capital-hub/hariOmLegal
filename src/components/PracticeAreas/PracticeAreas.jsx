@@ -1,5 +1,6 @@
 
 import { ArrowRight, ArrowUpRight, Scale } from "lucide-react";
+import { Link } from "react-router-dom";
 import "./PracticeAreas.css";
 import services from "../../assets/home/services.png";
 
@@ -7,14 +8,93 @@ const featuredImage = services;
 
 const slpPractice = {
   number: "SLP",
+  slug: "supreme-court-litigation-slps",
   title: "Supreme Court Litigation & SLPs",
   description:
     "Assistance with Supreme Court matters, Special Leave Petitions, legal grounds analysis and procedural requirements.",
   icon: Scale,
 };
 
+/* Practice title to dedicated page slug */
+
+const practiceSlugMap = [
+  {
+    match: /supreme court|special leave petition|\bslps\b/i,
+    slug: "supreme-court-litigation-slps",
+  },
+  {
+    match: /constitutional/i,
+    slug: "constitutional-law",
+  },
+  {
+    match: /civil law/i,
+    slug: "civil-law",
+  },
+  {
+    match: /criminal/i,
+    slug: "criminal-law",
+  },
+  {
+    match: /corporate|commercial/i,
+    slug: "corporate-commercial-law",
+  },
+  {
+    match: /real estate|property/i,
+    slug: "real-estate-property-law",
+  },
+  {
+    match: /family/i,
+    slug: "family-law",
+  },
+  {
+    match: /dispute|arbitration|mediation/i,
+    slug: "dispute-resolution",
+  },
+  {
+    match: /regulatory|compliance/i,
+    slug: "regulatory-compliance",
+  },
+];
+
+const getPracticeSlug = (practice) => {
+  if (practice.slug) return practice.slug;
+
+  const matchedPractice = practiceSlugMap.find((item) =>
+    item.match.test(practice.title || "")
+  );
+
+  return matchedPractice?.slug || null;
+};
+
+/* Reusable practice link */
+
+function PracticeAction({ slug, className, ariaLabel, children }) {
+  if (slug) {
+    return (
+      <Link
+        to={`/practice-areas/${slug}`}
+        className={className}
+        aria-label={ariaLabel}
+      >
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href="#contact"
+      className={className}
+      aria-label={ariaLabel}
+    >
+      {children}
+    </a>
+  );
+}
+
 export default function PracticeAreas({ practices = [] }) {
   // Preserve existing practice areas and avoid adding SLPs twice.
+
   const hasSlpPractice = practices.some((practice) =>
     /supreme court|special leave petition|\bslps\b/i.test(
       practice.title || ""
@@ -34,6 +114,9 @@ export default function PracticeAreas({ practices = [] }) {
       id="practice-areas"
     >
       <div className="hol-practices-inner">
+
+        {/* Section heading */}
+
         <header className="hol-practices-heading">
           <div className="hol-practices-heading-main">
             <div className="hol-practices-eyebrow">
@@ -56,7 +139,9 @@ export default function PracticeAreas({ practices = [] }) {
         </header>
 
         <div className="hol-practices-layout">
-          {/* LEFT: Existing featured practice */}
+
+          {/* Featured practice */}
+
           {featured && (
             <article className="hol-practice-featured">
               <div className="hol-practice-featured-image">
@@ -70,6 +155,7 @@ export default function PracticeAreas({ practices = [] }) {
 
                 <div className="hol-featured-topline">
                   <span>FEATURED PRACTICE</span>
+
                   <span>
                     01 / {String(allPractices.length).padStart(2, "0")}
                   </span>
@@ -80,21 +166,24 @@ export default function PracticeAreas({ practices = [] }) {
                     {featured.icon &&
                       (() => {
                         const Icon = featured.icon;
-                        return <Icon size={24} strokeWidth={1.4} />;
+                        return (
+                          <Icon size={24} strokeWidth={1.4} />
+                        );
                       })()}
                   </div>
 
                   <h3>{featured.title}</h3>
+
                   <p>{featured.description}</p>
 
-                  <a
-                    href="#contact"
+                  <PracticeAction
+                    slug={getPracticeSlug(featured)}
                     className="hol-featured-link"
-                    aria-label={`Discuss your ${featured.title} matter`}
+                    ariaLabel={`Explore ${featured.title}`}
                   >
-                    <span>DISCUSS YOUR MATTER</span>
+                    <span>EXPLORE PRACTICE AREA</span>
                     <ArrowUpRight size={17} />
-                  </a>
+                  </PracticeAction>
                 </div>
 
                 <span className="hol-featured-watermark">
@@ -104,10 +193,12 @@ export default function PracticeAreas({ practices = [] }) {
             </article>
           )}
 
-          {/* RIGHT: Existing and new practice areas */}
+          {/* Remaining practice areas */}
+
           <div className="hol-practices-list">
             <div className="hol-practices-list-heading">
               <span>OUR SERVICES</span>
+
               <span>
                 {String(remaining.length).padStart(2, "0")} AREAS
               </span>
@@ -115,6 +206,7 @@ export default function PracticeAreas({ practices = [] }) {
 
             {remaining.map((practice, index) => {
               const Icon = practice.icon;
+              const slug = getPracticeSlug(practice);
 
               return (
                 <article
@@ -136,19 +228,21 @@ export default function PracticeAreas({ practices = [] }) {
                     <p>{practice.description}</p>
                   </div>
 
-                  <a
-                    href="#contact"
+                  <PracticeAction
+                    slug={slug}
                     className="hol-practice-row-link"
-                    aria-label={`Enquire about ${practice.title}`}
+                    ariaLabel={`Explore ${practice.title}`}
                   >
                     <ArrowUpRight size={19} />
-                  </a>
+                  </PracticeAction>
                 </article>
               );
             })}
 
+            {/* Contact CTA */}
+
             <a
-              href="#contact"
+              href="/contact"
               className="hol-practices-contact"
             >
               <span>Need guidance on your matter?</span>
@@ -161,10 +255,13 @@ export default function PracticeAreas({ practices = [] }) {
           </div>
         </div>
 
+        {/* Section footer */}
+
         <div className="hol-practices-footer">
           <span>HARI OM LEGAL</span>
           <span>CLARITY IN LAW. CONFIDENCE IN ACTION.</span>
         </div>
+
       </div>
     </section>
   );

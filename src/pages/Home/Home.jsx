@@ -229,7 +229,7 @@ export default function Home() {
               </div>
             </div>
 
-            <a className="hol-about-link" href="#approach">
+            <a className="hol-about-link" href="/approach">
               <span>Discover our approach</span>
               <ArrowRight size={17} />
             </a>

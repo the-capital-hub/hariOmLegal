@@ -49,7 +49,7 @@ export default function Hero() {
             <ArrowRight size={18} />
           </a>
 
-          <a className="hol-hero-secondary" href="#practice-areas">
+          <a className="hol-hero-secondary" href="/practice-areas">
             <span>Explore Our Expertise</span>
             <ArrowRight size={18} />
           </a>
@@ -73,7 +73,7 @@ export default function Hero() {
       </div>
 
       <div className="hol-hero-bottom">
-        <a href="#about" className="hol-hero-scroll">
+        <a href="/about" className="hol-hero-scroll">
           <span className="hol-scroll-circle">
             <ArrowDown size={16} />
           </span>
