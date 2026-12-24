@@ -1,0 +1,959 @@
+
+/* =========================================
+   HARI OM LEGAL
+   BOOK A CONSULTATION PAGE
+========================================= */
+
+.hol-booking {
+  --booking-red: #c62828;
+  --booking-red-dark: #a71318;
+  --booking-black: #171513;
+  --booking-cream: #faf6f0;
+  --booking-white: #ffffff;
+  --booking-muted: #706861;
+  --booking-border: #e4d8cc;
+
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: clip;
+  color: var(--booking-black);
+  background: var(--booking-cream);
+  font-family: "Manrope", sans-serif;
+}
+
+.hol-booking *,
+.hol-booking *::before,
+.hol-booking *::after {
+  box-sizing: border-box;
+}
+
+.hol-booking h1,
+.hol-booking h2,
+.hol-booking h3,
+.hol-booking p {
+  margin-top: 0;
+}
+
+.hol-booking h1,
+.hol-booking h2,
+.hol-booking h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.hol-booking [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.hol-booking [data-reveal="up"] {
+  transform: translate3d(0, 25px, 0);
+}
+
+.hol-booking [data-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.hol-booking [data-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.hol-booking [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hol-booking-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 230px;
+  padding: 22px 6%;
+  overflow: hidden;
+  background: #1b100b;
+}
+
+.hol-booking-hero-image,
+.hol-booking-hero-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hol-booking-hero-image {
+  background-image: url("/images/achievement-hero.png");
+  background-size: cover;
+  background-position: center 53%;
+  background-repeat: no-repeat;
+  animation: bookingHeroReveal 1s ease both;
+}
+
+.hol-booking-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 9, 6, 0.96) 0%,
+    rgba(15, 9, 6, 0.9) 38%,
+    rgba(15, 9, 6, 0.48) 70%,
+    rgba(15, 9, 6, 0.12) 100%
+  );
+}
+
+.hol-booking-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 660px);
+}
+
+.hol-booking-hero h1 {
+  margin: 12px 0 10px;
+  color: #ffffff;
+  font-size: clamp(37px, 4.3vw, 49px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.hol-booking-hero h1 span {
+  color: #e13d3d;
+}
+
+.hol-booking-hero-content > p {
+  max-width: 440px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes bookingHeroReveal {
+  from {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.hol-booking-main {
+  width: 100%;
+  padding: 22px 4%;
+  background:
+    radial-gradient(
+      circle at 78% 35%,
+      rgba(216, 188, 157, 0.13),
+      transparent 28%
+    ),
+    #fffdf9;
+}
+
+.hol-booking-main-grid {
+  display: grid;
+  width: 100%;
+  max-width: 1480px;
+  grid-template-columns:
+    minmax(0, 1.18fr)
+    minmax(0, 0.82fr);
+  align-items: center;
+  gap: 36px;
+  margin-inline: auto;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.hol-booking-form-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 20px 25px 17px;
+  overflow: hidden;
+  border: 1px solid #e1cfc0;
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    #fffdf9,
+    #fbf5ef
+  );
+  box-shadow:
+    0 9px 24px rgba(54, 37, 22, 0.07),
+    0 2px 5px rgba(54, 37, 22, 0.03);
+}
+
+.hol-booking-form-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 76px solid var(--booking-red);
+  border-left: 76px solid transparent;
+  content: "";
+}
+
+.hol-booking-form-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.hol-booking-form-heading > .hol-eyebrow {
+  margin-bottom: 9px;
+}
+
+.hol-booking-form-heading h2 {
+  margin: 0 0 4px;
+  color: var(--booking-black);
+  font-size: clamp(30px, 3.2vw, 38px);
+  line-height: 1.17;
+}
+
+.hol-booking-form-heading h2 span {
+  color: var(--booking-red);
+}
+
+.hol-booking-form-heading > p {
+  margin-bottom: 15px;
+  color: var(--booking-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hol-booking-form {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hol-booking-fields {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 17px;
+}
+
+.hol-booking-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hol-booking-full {
+  grid-column: 1 / -1;
+}
+
+.hol-booking-field label {
+  color: #211d1a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.hol-booking-field label span {
+  color: var(--booking-red);
+}
+
+.hol-booking-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid #d4cbc3;
+  border-radius: 9px;
+  background: #ffffff;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+}
+
+.hol-booking-input:focus-within {
+  border-color: var(--booking-red);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.09);
+}
+
+.hol-booking-input > svg {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  color: #884431;
+  stroke-width: 1.8;
+}
+
+.hol-booking-input input,
+.hol-booking-input select,
+.hol-booking-input textarea {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #29231f;
+  background: transparent;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+}
+
+.hol-booking-input input,
+.hol-booking-input select {
+  height: 40px;
+}
+
+.hol-booking-input input::placeholder,
+.hol-booking-input textarea::placeholder {
+  color: #817a74;
+  opacity: 1;
+}
+
+.hol-booking-input select {
+  cursor: pointer;
+}
+
+.hol-booking-input input[type="date"] {
+  cursor: pointer;
+}
+
+.hol-booking-textarea {
+  min-height: 65px;
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+.hol-booking-textarea > svg {
+  margin-top: 2px;
+}
+
+.hol-booking-input textarea {
+  min-height: 47px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.hol-booking-submit {
+  display: flex;
+  width: 100%;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  color: #ffffff;
+  background: linear-gradient(
+    105deg,
+    #a91419,
+    #c61920 55%,
+    #a90d13
+  );
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(160, 22, 22, 0.15);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+}
+
+.hol-booking-submit svg {
+  width: 19px;
+  height: 19px;
+}
+
+.hol-booking-submit:hover {
+  transform: translateY(-2px);
+  background: var(--booking-red-dark);
+  box-shadow: 0 8px 17px rgba(160, 22, 22, 0.23);
+}
+
+.hol-booking-status {
+  margin: 10px 0 0;
+  color: #27643b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hol-booking-privacy {
+  margin: 9px 0 0;
+  color: #817970;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.hol-booking-benefits {
+  position: relative;
+  min-width: 0;
+  padding: 12px 5px;
+  overflow: hidden;
+}
+
+.hol-booking-benefits-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.hol-booking-benefits-heading h2 {
+  margin: 10px 0 18px;
+  color: var(--booking-black);
+  font-size: clamp(31px, 3.2vw, 39px);
+  line-height: 1.18;
+}
+
+.hol-booking-benefits-heading h2 span {
+  color: var(--booking-red);
+}
+
+.hol-booking-benefit-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hol-booking-benefit {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(133, 112, 91, 0.2);
+}
+
+.hol-booking-benefit:last-child {
+  border-bottom: 0;
+}
+
+.hol-booking-benefit-icon {
+  display: flex;
+  flex: 0 0 59px;
+  width: 59px;
+  height: 59px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: var(--booking-red);
+  background: #fbe8e3;
+}
+
+.hol-booking-benefit-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.8;
+}
+
+.hol-booking-benefit-content {
+  min-width: 0;
+}
+
+.hol-booking-benefit-content h3 {
+  margin: 0 0 4px;
+  color: #211d1a;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.hol-booking-benefit-content p {
+  margin: 0;
+  color: #514a44;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hol-booking-benefit-watermark {
+  position: absolute;
+  right: -50px;
+  top: 5px;
+  z-index: 0;
+  color: rgba(198, 40, 40, 0.055);
+  pointer-events: none;
+}
+
+.hol-booking-benefit-watermark svg {
+  width: 200px;
+  height: 290px;
+  stroke-width: 0.8;
+}
+
+/* =========================================
+   PROCESS
+========================================= */
+
+.hol-booking-process {
+  width: 100%;
+  padding: 20px 5.5% 25px;
+  background: #fbf6f0;
+}
+
+.hol-booking-process-inner {
+  display: grid;
+  max-width: 1450px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: 30px;
+  margin-inline: auto;
+}
+
+.hol-booking-process-heading h2 {
+  margin: 10px 0 0;
+  color: var(--booking-black);
+  font-size: clamp(29px, 3vw, 37px);
+  line-height: 1.2;
+}
+
+.hol-booking-process-heading h2 span {
+  color: var(--booking-red);
+}
+
+.hol-booking-process-steps {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 25px
+    minmax(0, 1fr) 25px
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.hol-booking-step {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.hol-booking-step-icon {
+  display: flex;
+  width: 65px;
+  height: 65px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7px;
+  border: 1px solid #edb8ad;
+  border-radius: 50%;
+  color: var(--booking-red);
+  background: #fff0e9;
+  box-shadow: 0 4px 10px rgba(198, 40, 40, 0.07);
+  transition:
+    transform 250ms ease,
+    background 250ms ease;
+}
+
+.hol-booking-step:hover .hol-booking-step-icon {
+  transform: translateY(-4px);
+  background: #ffffff;
+}
+
+.hol-booking-step-icon svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 1.8;
+}
+
+.hol-booking-step-number {
+  margin-bottom: 3px;
+  color: #a96a57;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hol-booking-step h3 {
+  margin: 0 0 4px;
+  color: #201b18;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.hol-booking-step p {
+  max-width: 180px;
+  margin: 0;
+  color: #615951;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hol-booking-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--booking-red);
+}
+
+.hol-booking-step-arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* =========================================
+   ASSISTANCE BANNER
+========================================= */
+
+.hol-booking-assistance {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 150px;
+  padding: 20px 5.5%;
+  overflow: hidden;
+  border-top: 5px solid #d9ae65;
+  background: #7d1116;
+}
+
+.hol-booking-assistance-image,
+.hol-booking-assistance-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hol-booking-assistance-image {
+  background-image: url("/images/achievement-closing.png");
+  background-position: center 55%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hol-booking-assistance-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(112, 10, 17, 0.98) 0%,
+    rgba(128, 12, 18, 0.95) 47%,
+    rgba(64, 19, 14, 0.75) 78%,
+    rgba(20, 13, 10, 0.38) 100%
+  );
+}
+
+.hol-booking-assistance-inner {
+  display: grid;
+  width: 100%;
+  max-width: 1450px;
+  grid-template-columns:
+    75px minmax(220px, 0.9fr)
+    minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-inline: auto;
+}
+
+.hol-booking-assistance-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff4df;
+}
+
+.hol-booking-assistance-icon svg {
+  width: 61px;
+  height: 61px;
+  stroke-width: 1.4;
+}
+
+.hol-booking-assistance-title {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.58);
+}
+
+.hol-booking-assistance-title h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(23px, 2.6vw, 33px);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.hol-booking-assistance-copy {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.hol-booking-assistance-copy p {
+  max-width: 290px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.hol-booking-call-button {
+  display: inline-flex;
+  min-width: 155px;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  color: #991c1c;
+  background: #fff5e5;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 250ms ease,
+    background 250ms ease;
+}
+
+.hol-booking-call-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hol-booking-call-button:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .hol-booking-main-grid {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+    gap: 20px;
+  }
+
+  .hol-booking-form-card {
+    padding: 19px;
+  }
+
+  .hol-booking-benefit {
+    gap: 11px;
+  }
+
+  .hol-booking-benefit-icon {
+    flex-basis: 51px;
+    width: 51px;
+    height: 51px;
+  }
+
+  .hol-booking-benefit-content h3 {
+    font-size: 15px;
+  }
+
+  .hol-booking-process-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hol-booking-assistance-inner {
+    grid-template-columns: 55px minmax(180px, 1fr) minmax(170px, 1fr);
+    gap: 15px;
+  }
+
+  .hol-booking-call-button {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .hol-booking-hero {
+    min-height: 255px;
+    padding: 22px 5%;
+  }
+
+  .hol-booking-hero-image {
+    background-position: 64% center;
+  }
+
+  .hol-booking-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 9, 6, 0.96),
+      rgba(15, 9, 6, 0.84) 75%,
+      rgba(15, 9, 6, 0.52)
+    );
+  }
+
+  .hol-booking-hero h1 {
+    font-size: clamp(33px, 8vw, 43px);
+  }
+
+  .hol-booking-hero-content > p {
+    font-size: 13px;
+  }
+
+  .hol-booking-main {
+    padding: 19px 5%;
+  }
+
+  .hol-booking-main-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hol-booking-form-card {
+    padding: 19px 15px;
+  }
+
+  .hol-booking-form-heading h2 {
+    font-size: 30px;
+  }
+
+  .hol-booking-benefits {
+    padding: 10px 0;
+  }
+
+  .hol-booking-benefits-heading h2 {
+    font-size: 32px;
+  }
+
+  .hol-booking-benefit {
+    padding: 11px 0;
+  }
+
+  .hol-booking-process {
+    padding: 20px 5%;
+  }
+
+  .hol-booking-process-inner {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .hol-booking-process-steps {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .hol-booking-step-arrow {
+    transform: rotate(90deg);
+  }
+
+  .hol-booking-assistance {
+    padding: 20px 5%;
+  }
+
+  .hol-booking-assistance-inner {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .hol-booking-assistance-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hol-booking-assistance-title {
+    padding-left: 13px;
+  }
+
+  .hol-booking-assistance-title h2 {
+    font-size: 24px;
+  }
+
+  .hol-booking-assistance-copy {
+    grid-column: 2;
+    padding-left: 13px;
+  }
+
+  .hol-booking-call-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .hol-booking-fields {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .hol-booking-full {
+    grid-column: auto;
+  }
+
+  .hol-booking-form-card {
+    padding: 17px 12px;
+  }
+
+  .hol-booking-form-heading h2 {
+    font-size: 27px;
+  }
+
+  .hol-booking-benefit-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .hol-booking-assistance-inner {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .hol-booking-assistance-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hol-booking-assistance-title h2 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-booking *,
+  .hol-booking *::before,
+  .hol-booking *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hol-booking [data-reveal] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}

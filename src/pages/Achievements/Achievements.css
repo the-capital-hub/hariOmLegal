@@ -1,0 +1,755 @@
+
+/* ==========================================
+   HARI OM LEGAL
+   ACHIEVEMENTS PAGE
+========================================== */
+
+.hol-achievements {
+  --ach-red: #c62828;
+  --ach-dark-red: #971b19;
+  --ach-black: #171513;
+  --ach-cream: #faf6f0;
+  --ach-white: #ffffff;
+  --ach-text: #39332e;
+  --ach-muted: #716a63;
+  --ach-border: #e5ddd4;
+
+  width: 100%;
+  overflow: clip;
+  color: var(--ach-black);
+  background: var(--ach-cream);
+  font-family: "Manrope", sans-serif;
+}
+
+.hol-achievements *,
+.hol-achievements *::before,
+.hol-achievements *::after {
+  box-sizing: border-box;
+}
+
+.hol-achievements img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hol-achievements h1,
+.hol-achievements h2,
+.hol-achievements h3,
+.hol-achievements p {
+  margin-top: 0;
+}
+
+.hol-achievements h1,
+.hol-achievements h2,
+.hol-achievements h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.hol-achievements h1 em,
+.hol-achievements h2 em {
+  color: var(--ach-red);
+  font-style: normal;
+}
+
+/* SCROLL ANIMATION */
+
+.hol-achievements [data-achievement-reveal] {
+  opacity: 0;
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: var(--ach-delay, 0ms);
+}
+
+.hol-achievements [data-achievement-reveal="up"] {
+  transform: translateY(28px);
+}
+
+.hol-achievements [data-achievement-reveal="left"] {
+  transform: translateX(-30px);
+}
+
+.hol-achievements [data-achievement-reveal="right"] {
+  transform: translateX(30px);
+}
+
+.hol-achievements .achievement-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* HERO */
+
+.hol-ach-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 265px;
+  align-items: center;
+  padding: 28px 5%;
+  overflow: hidden;
+  background: #17110c;
+}
+
+.hol-ach-hero-image,
+.hol-ach-hero-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hol-ach-hero-image {
+  background: url("/images/achievement-hero.png")
+    center 46% / cover no-repeat;
+  animation: hol-ach-hero-zoom 1.2s ease both;
+}
+
+.hol-ach-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 10, 7, 0.94) 0%,
+    rgba(15, 10, 7, 0.88) 37%,
+    rgba(15, 10, 7, 0.35) 72%,
+    rgba(15, 10, 7, 0.08) 100%
+  );
+}
+
+.hol-ach-hero-content {
+  width: min(100%, 690px);
+}
+
+.hol-ach-hero h1 {
+  margin: 13px 0 12px;
+  color: #ffffff;
+  font-size: clamp(37px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -1.3px;
+}
+
+.hol-ach-hero h1 em {
+  color: #e0443e;
+}
+
+.hol-ach-hero-content > p {
+  max-width: 490px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes hol-ach-hero-zoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+
+/* STATISTICS */
+
+.hol-ach-stats-section {
+  position: relative;
+  z-index: 2;
+  padding: 15px 3.2% 10px;
+  background: var(--ach-cream);
+}
+
+.hol-ach-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 85px;
+  border: 1px solid var(--ach-border);
+  border-radius: 17px;
+  background: #fffdf9;
+  box-shadow: 0 5px 18px rgba(38, 27, 17, 0.055);
+}
+
+.hol-ach-stat {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 14px;
+}
+
+.hol-ach-stat:not(:last-child)::after {
+  position: absolute;
+  top: 22%;
+  right: 0;
+  width: 1px;
+  height: 56%;
+  content: "";
+  background: #cfc4b9;
+}
+
+.hol-ach-stat-icon {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--ach-red);
+}
+
+.hol-ach-stat-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hol-ach-stat-content strong {
+  color: var(--ach-black);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.hol-ach-stat-content span {
+  color: #37312c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* KEY ACHIEVEMENTS */
+
+.hol-ach-key-section {
+  padding: 19px 1.1% 27px;
+  background: var(--ach-cream);
+}
+
+.hol-ach-section-heading {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+.hol-ach-section-heading h2 {
+  margin: 9px 0 0;
+  color: var(--ach-black);
+  font-size: clamp(32px, 3.6vw, 43px);
+  line-height: 1.15;
+}
+
+.hol-ach-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.hol-ach-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(110px, 0.9fr) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 190px;
+  gap: 14px;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid var(--ach-border);
+  border-radius: 15px;
+  background: #fffdf9;
+  box-shadow: 0 4px 12px rgba(38, 27, 17, 0.035);
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.hol-ach-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198, 40, 40, 0.35);
+  box-shadow: 0 12px 25px rgba(38, 27, 17, 0.08);
+}
+
+.hol-ach-card-image {
+  min-width: 0;
+  min-height: 165px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e5d8c8;
+}
+
+.hol-ach-card-image img {
+  transition: transform 600ms ease;
+}
+
+.hol-ach-card:hover .hol-ach-card-image img {
+  transform: scale(1.06);
+}
+
+.hol-ach-card-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7px 3px;
+}
+
+.hol-ach-card-content h3 {
+  margin: 0;
+  color: #171513;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.2;
+}
+
+.hol-ach-card-divider {
+  width: 37px;
+  height: 2px;
+  margin: 11px 0;
+  background: var(--ach-red);
+}
+
+.hol-ach-card-content p {
+  margin: 0;
+  color: #39332e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hol-ach-card-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-top: 0 solid transparent;
+  border-right: 0 solid transparent;
+  border-bottom: 32px solid var(--ach-red);
+  border-left: 32px solid transparent;
+}
+
+/* CERTIFICATIONS */
+
+.hol-ach-certification {
+  padding: 25px 4% 30px;
+  background: #f6eee4;
+}
+
+.hol-ach-certification-inner {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.9fr) minmax(0, 2.1fr);
+  align-items: center;
+  gap: 25px;
+}
+
+.hol-ach-certification-heading h2 {
+  margin: 11px 0;
+  font-size: clamp(29px, 3vw, 38px);
+  line-height: 1.16;
+}
+
+.hol-ach-certification-heading > p {
+  max-width: 320px;
+  margin-bottom: 0;
+  color: var(--ach-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.hol-ach-certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.hol-ach-certificate {
+  min-width: 0;
+  text-align: center;
+}
+
+.hol-ach-certificate-frame {
+  height: 140px;
+  padding: 5px;
+  border: 5px ridge #a77b39;
+  background: #fffaf0;
+  box-shadow: 0 5px 13px rgba(46, 31, 13, 0.15);
+  transition: transform 300ms ease;
+}
+
+.hol-ach-certificate:hover .hol-ach-certificate-frame {
+  transform: translateY(-5px);
+}
+
+.hol-ach-certificate-frame img {
+  border: 1px solid rgba(139, 103, 49, 0.3);
+}
+
+.hol-ach-certificate > span {
+  display: block;
+  margin-top: 8px;
+  color: #57483a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* TRADEMARK CREDENTIAL */
+
+.hol-ach-trademark {
+  padding: 17px 4%;
+  background: #fffdf9;
+}
+
+.hol-ach-trademark-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 20px;
+  border: 1px solid var(--ach-border);
+  background: #ffffff;
+}
+
+.hol-ach-trademark-icon {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--ach-red);
+}
+
+.hol-ach-trademark-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hol-ach-trademark-copy > span {
+  color: var(--ach-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hol-ach-trademark-copy h2 {
+  margin: 4px 0;
+  font-size: 20px;
+}
+
+.hol-ach-trademark-copy p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  color: var(--ach-muted);
+  font-size: 12px;
+}
+
+.hol-ach-trademark-action a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ach-red);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* CLOSING BANNER */
+
+.hol-ach-closing {
+  position: relative;
+  isolation: isolate;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  padding: 22px 3.5%;
+  overflow: hidden;
+  background: #701b18;
+}
+
+.hol-ach-closing-image,
+.hol-ach-closing-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.hol-ach-closing-image {
+  background: url("/images/achievement-closing.png")
+    center 56% / cover no-repeat;
+}
+
+.hol-ach-closing-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(117, 17, 18, 0.98) 0%,
+    rgba(117, 17, 18, 0.96) 45%,
+    rgba(75, 20, 16, 0.72) 72%,
+    rgba(25, 16, 12, 0.3) 100%
+  );
+}
+
+.hol-ach-closing-content {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 75px minmax(250px, 0.9fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.hol-ach-closing-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.hol-ach-closing-title {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.hol-ach-closing-title h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(25px, 3vw, 36px);
+  font-style: italic;
+  line-height: 1.18;
+}
+
+.hol-ach-closing-description p {
+  max-width: 380px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.hol-ach-closing-description a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .hol-ach-card {
+    grid-template-columns: minmax(100px, 0.85fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .hol-ach-card-content h3 {
+    font-size: 17px;
+  }
+
+  .hol-ach-certification-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hol-ach-certification-heading h2 br {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .hol-ach-hero {
+    min-height: 310px;
+    padding: 30px 5%;
+  }
+
+  .hol-ach-hero-image {
+    background-position: 65% center;
+  }
+
+  .hol-ach-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 10, 7, 0.94),
+      rgba(15, 10, 7, 0.8) 68%,
+      rgba(15, 10, 7, 0.42)
+    );
+  }
+
+  .hol-ach-hero h1 {
+    font-size: clamp(34px, 8vw, 43px);
+  }
+
+  .hol-ach-hero-content > p {
+    font-size: 13px;
+  }
+
+  .hol-ach-stats-section {
+    padding: 12px 4%;
+  }
+
+  .hol-ach-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hol-ach-stat {
+    justify-content: flex-start;
+    padding: 13px;
+  }
+
+  .hol-ach-stat:nth-child(2)::after {
+    display: none;
+  }
+
+  .hol-ach-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--ach-border);
+  }
+
+  .hol-ach-stat-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .hol-ach-stat-content strong {
+    font-size: 25px;
+  }
+
+  .hol-ach-stat-content span {
+    font-size: 12px;
+  }
+
+  .hol-ach-key-section {
+    padding: 20px 4%;
+  }
+
+  .hol-ach-section-heading {
+    margin-bottom: 17px;
+  }
+
+  .hol-ach-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .hol-ach-card-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .hol-ach-card {
+    grid-template-columns: minmax(110px, 0.85fr) minmax(0, 1.15fr);
+    min-height: 165px;
+  }
+
+  .hol-ach-card-image {
+    min-height: 140px;
+  }
+
+  .hol-ach-card-content h3 {
+    font-size: 19px;
+  }
+
+  .hol-ach-certification {
+    padding: 22px 4%;
+  }
+
+  .hol-ach-certification-inner {
+    gap: 18px;
+  }
+
+  .hol-ach-certification-heading h2 {
+    font-size: 32px;
+  }
+
+  .hol-ach-certificate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .hol-ach-certificate-frame {
+    height: 150px;
+  }
+
+  .hol-ach-trademark-inner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .hol-ach-trademark-copy {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .hol-ach-trademark-copy h2 {
+    font-size: 18px;
+  }
+
+  .hol-ach-trademark-action {
+    padding-left: 49px;
+  }
+
+  .hol-ach-closing {
+    padding: 24px 5%;
+  }
+
+  .hol-ach-closing-content {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .hol-ach-closing-symbol svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hol-ach-closing-title {
+    padding-left: 13px;
+  }
+
+  .hol-ach-closing-title h2 {
+    font-size: 25px;
+  }
+
+  .hol-ach-closing-description {
+    grid-column: 2;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .hol-ach-stat {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .hol-ach-stat-content strong {
+    font-size: 22px;
+  }
+
+  .hol-ach-card {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .hol-ach-card-content h3 {
+    font-size: 17px;
+  }
+
+  .hol-ach-card-content p {
+    font-size: 12px;
+  }
+
+  .hol-ach-certificate-frame {
+    height: 125px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-achievements *,
+  .hol-achievements *::before,
+  .hol-achievements *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hol-achievements [data-achievement-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

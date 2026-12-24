@@ -1,0 +1,192 @@
+
+.hol-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 17px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  border: 1px solid rgba(198, 40, 40, 0.55);
+  border-radius: 50px;
+
+  box-shadow:
+    0 5px 22px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  animation: holEyebrowEnter 0.7s ease both;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Subtle shine */
+
+.hol-eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  animation: holEyebrowShine 1.2s ease 0.7s both;
+  pointer-events: none;
+}
+
+/* Red indicator */
+
+.hol-eyebrow-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C62828;
+  box-shadow: 0 0 10px rgba(198, 40, 40, 0.7);
+  animation: holDotPulse 2s ease-in-out infinite;
+}
+
+/* Justice icon */
+
+.hol-eyebrow-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #E45B5B;
+  transition: transform 0.35s ease;
+}
+
+/* Label */
+
+.hol-eyebrow-text {
+  position: relative;
+  color: #C62828;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Arrow */
+
+.hol-eyebrow-arrow {
+  position: relative;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: #E45B5B;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Hover */
+
+.hol-eyebrow:hover {
+  border-color: #C62828;
+  background: rgba(198, 40, 40, 0.10);
+  box-shadow:
+    0 5px 25px rgba(198, 40, 40, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.hol-eyebrow:hover .hol-eyebrow-icon {
+  transform: scale(1.12);
+}
+
+.hol-eyebrow:hover .hol-eyebrow-arrow {
+  transform: translate(2px, -2px);
+  color: #FFFFFF;
+}
+
+/* Animations */
+
+@keyframes holEyebrowEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes holEyebrowShine {
+  to {
+    left: 150%;
+  }
+}
+
+@keyframes holDotPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(198, 40, 40, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 12px rgba(198, 40, 40, 0.9);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .hol-eyebrow {
+    gap: 8px;
+    padding: 10px 13px;
+  }
+
+  .hol-eyebrow-text {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .hol-eyebrow-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hol-eyebrow-arrow {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-eyebrow,
+  .hol-eyebrow::before,
+  .hol-eyebrow-dot {
+    animation: none;
+  }
+
+  .hol-eyebrow {
+    opacity: 1;
+  }
+}

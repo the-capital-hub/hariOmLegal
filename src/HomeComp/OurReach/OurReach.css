@@ -1,0 +1,585 @@
+
+.hol-reach-section {
+  width: 100%;
+  padding: 25px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.hol-reach-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Heading */
+
+.hol-reach-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.hol-reach-eyebrow {
+  display: block;
+  color: #111111;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.hol-reach-heading-line {
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin: 10px auto 8px;
+  border-radius: 20px;
+  background: #c62828;
+}
+
+.hol-reach-heading h2 {
+  margin: 0;
+  color: #111111;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.hol-reach-heading h2 span {
+  color: #c62828;
+}
+
+.hol-reach-heading p {
+  margin: 12px auto 0;
+  max-width: 1050px;
+  color: #505050;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Main Layout */
+
+.hol-reach-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 25px;
+  align-items: center;
+}
+
+.hol-reach-column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* Office Cards */
+
+.hol-reach-card {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 19px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hol-reach-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.08);
+}
+
+.hol-reach-card-image {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+}
+
+.hol-reach-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hol-reach-card:hover .hol-reach-card-image img {
+  transform: scale(1.045);
+}
+
+.hol-reach-card-content {
+  display: flex;
+  align-items: center;
+  min-height: 91px;
+  padding: 9px 15px;
+  gap: 13px;
+}
+
+.hol-reach-card-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  color: #c62828;
+  border-right: 1px solid #dedede;
+}
+
+.hol-reach-card-text {
+  min-width: 0;
+}
+
+.hol-reach-card-text h3 {
+  margin: 0 0 5px;
+  color: #111111;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hol-reach-card-text span {
+  display: inline-block;
+  color: #444444;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.hol-reach-card-text span.head-office {
+  padding: 6px 12px;
+  color: #ffffff;
+  background: #c62828;
+  border-radius: 7px;
+}
+
+/* India Map */
+
+.hol-reach-map-column {
+  min-width: 0;
+  width: 100%;
+}
+
+.hol-reach-map {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.hol-reach-india-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Map Markers */
+
+.hol-reach-marker {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.hol-reach-marker-pin {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c62828;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.16));
+}
+
+/* Label */
+
+.hol-reach-marker-label {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 165px;
+  padding: 7px 12px;
+  background: #ffffff;
+  border: 1.5px solid #c62828;
+  border-radius: 11px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: "Manrope", sans-serif;
+}
+
+.hol-reach-marker-label.left {
+  right: 43px;
+}
+
+.hol-reach-marker-label.right {
+  left: 43px;
+}
+
+.hol-reach-marker-label strong {
+  color: #111111;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.hol-reach-marker-label span {
+  color: #c62828;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.hol-reach-marker-label.featured {
+  background: #c62828;
+}
+
+.hol-reach-marker-label.featured strong,
+.hol-reach-marker-label.featured span {
+  color: #ffffff;
+}
+
+/* Connector Lines */
+
+.hol-reach-marker-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 43px;
+  height: 2px;
+  background: #c62828;
+  z-index: -1;
+}
+
+.hol-reach-marker-label.left::after {
+  left: 100%;
+}
+
+.hol-reach-marker-label.right::after {
+  right: 100%;
+}
+
+/* Individual Marker Positions */
+
+.hol-reach-marker.pune {
+  top: 42%;
+  left: 20%;
+}
+
+.hol-reach-marker.hyderabad {
+  top: 52%;
+  left: 59%;
+}
+
+.hol-reach-marker.bengaluru {
+  top: 70%;
+  left: 33%;
+}
+
+.hol-reach-marker.chennai {
+  top: 76%;
+  left: 64%;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hol-reach-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .hol-reach-card-image {
+    height: 145px;
+  }
+
+  .hol-reach-card-content {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .hol-reach-card-text h3 {
+    font-size: 20px;
+  }
+
+  .hol-reach-card-pin {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .hol-reach-marker-label {
+    min-width: 125px;
+    padding: 6px 8px;
+  }
+
+  .hol-reach-marker-label strong {
+    font-size: 11px;
+  }
+
+  .hol-reach-marker-label span {
+    font-size: 10px;
+  }
+
+  .hol-reach-marker-pin svg {
+    width: 28px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .hol-reach-container {
+    padding: 0 16px;
+  }
+
+  .hol-reach-heading h2 {
+    font-size: 36px;
+  }
+
+  .hol-reach-heading p {
+    font-size: 14px;
+  }
+
+  .hol-reach-main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hol-reach-map-column {
+    order: 1;
+  }
+
+  .hol-reach-main > .hol-reach-column:first-child {
+    order: 2;
+  }
+
+  .hol-reach-main > .hol-reach-column:last-child {
+    order: 3;
+  }
+
+  .hol-reach-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hol-reach-card-image {
+    height: 125px;
+  }
+
+  .hol-reach-card-content {
+    min-height: 70px;
+    padding: 7px;
+  }
+
+  .hol-reach-card-text h3 {
+    font-size: 17px;
+  }
+
+  .hol-reach-card-text span {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .hol-reach-card-pin {
+    width: 30px;
+    min-width: 30px;
+  }
+
+  .hol-reach-card-pin svg {
+    width: 23px;
+  }
+
+  .hol-reach-marker {
+    transform: scale(0.65);
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 420px) {
+  .hol-reach-heading h2 {
+    font-size: 31px;
+  }
+
+  .hol-reach-column {
+    grid-template-columns: 1fr;
+  }
+
+  .hol-reach-card-image {
+    height: 170px;
+  }
+
+  .hol-reach-marker {
+    transform: scale(0.48);
+  }
+}
+
+/* =================================
+   OUR REACH TYPOGRAPHY REFINEMENT
+================================= */
+
+/* Main Heading */
+
+.hol-reach-eyebrow {
+  font-size: 13px;
+  letter-spacing: 3.5px;
+  font-weight: 800;
+}
+
+.hol-reach-heading-line {
+  width: 75px;
+  height: 4px;
+  margin: 9px auto 7px;
+}
+
+.hol-reach-heading h2 {
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.hol-reach-heading p {
+  max-width: 900px;
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #555555;
+}
+
+/* Office Cards */
+
+.hol-reach-card-image {
+  height: 165px;
+}
+
+.hol-reach-card-content {
+  min-height: 76px;
+  padding: 8px 12px;
+  gap: 11px;
+}
+
+.hol-reach-card-pin {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+}
+
+.hol-reach-card-pin svg {
+  width: 27px;
+  height: 27px;
+}
+
+.hol-reach-card-text h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.hol-reach-card-text span {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hol-reach-card-text span.head-office {
+  padding: 5px 10px;
+}
+
+/* Map Labels */
+
+.hol-reach-marker-label {
+  min-width: 145px;
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+
+.hol-reach-marker-label strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hol-reach-marker-label span {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+.hol-reach-marker-pin svg {
+  width: 29px;
+  height: 29px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hol-reach-heading h2 {
+    font-size: 38px;
+  }
+
+  .hol-reach-heading p {
+    font-size: 13px;
+  }
+
+  .hol-reach-card-image {
+    height: 140px;
+  }
+
+  .hol-reach-card-text h3 {
+    font-size: 18px;
+  }
+
+  .hol-reach-card-text span {
+    font-size: 10px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .hol-reach-eyebrow {
+    font-size: 12px;
+  }
+
+  .hol-reach-heading h2 {
+    font-size: 31px;
+  }
+
+  .hol-reach-heading p {
+    font-size: 13px;
+  }
+
+  .hol-reach-card-image {
+    height: 125px;
+  }
+
+  .hol-reach-card-text h3 {
+    font-size: 17px;
+  }
+
+  .hol-reach-card-text span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hol-reach-heading h2 {
+    font-size: 28px;
+  }
+
+  .hol-reach-heading p {
+    font-size: 12px;
+  }
+
+  .hol-reach-card-text h3 {
+    font-size: 18px;
+  }
+}

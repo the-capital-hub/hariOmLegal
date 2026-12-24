@@ -1,575 +1,839 @@
 
-/* =========================================
-   HARI OM LEGAL NAVBAR
-========================================= */
+/* ================================
+   HEADER
+================================ */
 
-.hol-navbar {
+.hol-header {
+  width: 100%;
   position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
   z-index: 1000;
   background: #ffffff;
-  border-bottom: 2px solid #d6a84b;
-  box-shadow: 0 5px 22px rgba(24, 20, 18, 0.08);
+  animation: holHeaderIn 0.7s ease both;
+}
+
+.hol-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+
+/* ================================
+   TOPBAR
+================================ */
+
+.hol-topbar {
+  background: #111111;
+  color: #ffffff;
+}
+
+.hol-topbar-inner {
+  min-height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.hol-topbar-left,
+.hol-topbar-right,
+.hol-social-links {
+  display: flex;
+  align-items: center;
+}
+
+.hol-topbar-left {
+  gap: 24px;
+}
+
+.hol-topbar-left a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #eeeeee;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hol-topbar-left a:hover {
+  color: #e45b5b;
+}
+
+.hol-top-icon {
+  color: #e45b5b;
+  font-size: 14px;
+}
+
+.hol-topbar-right {
+  gap: 20px;
+}
+
+.hol-office-text {
+  font-size: 12px;
+  color: #dddddd;
+}
+
+.hol-social-links {
+  gap: 13px;
+  padding-left: 18px;
+  border-left: 1px solid #444444;
+}
+
+.hol-social-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.hol-social-links a:hover {
+  color: #e45b5b;
+}
+
+
+/* ================================
+   MAIN NAVBAR
+================================ */
+
+.hol-navbar {
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.045);
 }
 
 .hol-navbar-inner {
-  width: min(100% - 80px, 1480px);
-  min-height: 112px;
-  margin: 0 auto;
+  min-height: 105px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 22px;
 }
 
-/* =========================================
-   LOGO
-========================================= */
+
+/* ================================
+   BRAND LOGO
+================================ */
 
 .hol-brand {
-  flex: 0 0 315px;
-  min-width: 0;
   display: flex;
   align-items: center;
-  text-decoration: none;
+  flex-shrink: 0;
+  width: 300px;
 }
 
-.hol-brand-logo {
+.hol-brand img {
   display: block;
   width: 100%;
-  max-width: 315px;
-  height: 82px;
+  max-height: 78px;
   object-fit: contain;
   object-position: left center;
+  transition: transform 0.35s ease;
 }
 
-/* =========================================
-   DESKTOP NAVIGATION
-========================================= */
+.hol-brand:hover img {
+  transform: scale(1.02);
+}
 
-.hol-desktop-nav {
-  flex: 1;
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.hol-navigation {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 1.3vw, 22px);
+  gap: 21px;
 }
 
 .hol-nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 0 5px;
-  color: #211f1e;
-  font-family: "DM Sans", sans-serif;
+  padding: 12px 0;
+  color: #222222;
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.3s ease;
 }
 
 .hol-nav-link::after {
   content: "";
   position: absolute;
+  bottom: 4px;
   left: 0;
-  bottom: 2px;
   width: 0;
-  height: 3px;
-  background: #cf3329;
+  height: 2px;
+  background: #c62828;
   transition: width 0.3s ease;
 }
 
 .hol-nav-link:hover,
-.hol-nav-link.hol-nav-active {
-  color: #8c171b;
+.hol-nav-link.is-active {
+  color: #c62828;
 }
 
 .hol-nav-link:hover::after,
-.hol-nav-link.hol-nav-active::after {
+.hol-nav-link.is-active::after {
   width: 100%;
 }
 
-/* =========================================
-   PRACTICE AREAS DROPDOWN
-========================================= */
 
-.hol-nav-dropdown {
+/* ================================
+   PRACTICE MENU
+================================ */
+
+.hol-practice {
   position: relative;
+  z-index: 1001;
+}
+
+.hol-practice-trigger {
   display: flex;
   align-items: center;
-  min-height: 48px;
 }
 
-.hol-dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: -12px;
-  width: 320px;
-  padding: 10px;
-  background: #ffffff;
-  border-top: 3px solid #cf3329;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0.25s ease;
-  z-index: 1100;
-}
-
-.hol-nav-dropdown:hover .hol-dropdown-menu,
-.hol-nav-dropdown:focus-within .hol-dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.hol-dropdown-link {
-  min-height: 43px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: #34302e;
-  background: #ffffff;
-  border-bottom: 1px solid #eee9e5;
-  font-family: "DM Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-  text-decoration: none;
-  transition:
-    color 0.25s ease,
-    background 0.25s ease,
-    padding 0.25s ease;
-}
-
-.hol-dropdown-link:last-child {
-  border-bottom: none;
-}
-
-.hol-dropdown-link svg {
-  flex-shrink: 0;
-  color: #b58a39;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: all 0.25s ease;
-}
-
-.hol-dropdown-link:hover,
-.hol-dropdown-link.hol-dropdown-active {
-  color: #8c171b;
-  background: #faf5f3;
-  padding-left: 17px;
-}
-
-.hol-dropdown-link:hover svg,
-.hol-dropdown-link.hol-dropdown-active svg {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* =========================================
-   DROPDOWN CHEVRON
-========================================= */
-
-.hol-nav-chevron {
-  width: 9px;
-  height: 9px;
-  margin-top: -5px;
-  flex-shrink: 0;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.3s ease;
-}
-
-.hol-nav-dropdown:hover .hol-nav-chevron {
-  margin-top: 4px;
-  transform: rotate(225deg);
-}
-
-/* =========================================
-   CONSULTATION CTA
-========================================= */
-
-.hol-nav-cta {
-  flex: 0 0 auto;
-  min-height: 52px;
-  padding: 0 19px;
+.hol-practice-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
-  color: #ffffff;
-  background: linear-gradient(135deg, #941c22, #650d14);
-  border: 2px solid #d6a84b;
-  border-radius: 9px;
-  text-decoration: none;
-  font-family: "DM Sans", sans-serif;
+  gap: 10px;
+  padding: 12px 0;
+  color: #222222;
+  background: transparent;
+  border: none;
+  font-family: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
+  cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 5px 14px rgba(105, 13, 20, 0.13);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
+  transition: color 0.3s ease;
 }
 
-.hol-nav-cta:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, #721018, #4d080e);
-  box-shadow: 0 9px 20px rgba(105, 13, 20, 0.22);
+.hol-practice-button:hover,
+.hol-practice-button.is-active {
+  color: #c62828;
 }
 
-.hol-cta-icon {
-  width: 23px;
-  height: 23px;
+.hol-practice-button::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #c62828;
+  transition: width 0.3s ease;
+}
+
+.hol-practice-button:hover::after,
+.hol-practice-button.is-active::after {
+  width: 100%;
+}
+
+.hol-practice-arrow {
+  width: 20px;
+  height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.hol-cta-icon svg {
-  width: 23px;
-  height: 23px;
-}
-
-.hol-cta-arrow {
-  color: #e9c77d;
+.hol-practice-arrow span {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #333333;
+  border-bottom: 1.5px solid #333333;
+  transform: rotate(45deg) translateY(-2px);
   transition: transform 0.3s ease;
 }
 
-.hol-nav-cta:hover .hol-cta-arrow {
+.hol-practice:hover .hol-practice-arrow span,
+.hol-practice.is-expanded .hol-practice-arrow span {
+  transform: rotate(225deg) translateY(-2px);
+  border-color: #c62828;
+}
+
+
+/* ================================
+   MEGA MENU
+================================ */
+
+.hol-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: min(900px, calc(100vw - 50px));
+  padding-top: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hol-practice:hover .hol-mega-menu,
+.hol-practice:focus-within .hol-mega-menu,
+.hol-practice.is-expanded .hol-mega-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.hol-mega-content {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  background: #ffffff;
+  border-top: 3px solid #c62828;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.14);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+
+/* ================================
+   MEGA MENU INTRO
+================================ */
+
+.hol-mega-intro {
+  padding: 24px;
+  background: #111111;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hol-eyebrow {
+  color: #ed7777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hol-mega-intro h3 {
+  margin: 20px 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.hol-mega-intro h3 span {
+  color: #e45b5b;
+}
+
+.hol-mega-intro p {
+  margin: 0;
+  color: #cccccc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hol-mega-view-all {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hol-mega-view-all span {
+  color: #ed7777;
+  margin-left: 5px;
+}
+
+.hol-mega-view-all:hover {
+  color: #ed7777;
+}
+
+
+/* ================================
+   PRACTICE GRID
+================================ */
+
+.hol-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 15px;
+  gap: 5px;
+}
+
+.hol-mega-item {
+  min-height: 100px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px;
+  color: #222222;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hol-mega-item:hover,
+.hol-mega-item.is-active {
+  background: #fff7f7;
+  border-color: #f0d1d1;
+  transform: translateY(-2px);
+}
+
+.hol-mega-number {
+  flex-shrink: 0;
+  color: #c62828;
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 2px;
+}
+
+.hol-mega-item-content {
+  flex: 1;
+}
+
+.hol-mega-item h4 {
+  margin: 0 0 7px;
+  color: #171717;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.hol-mega-item:hover h4 {
+  color: #c62828;
+}
+
+.hol-mega-item p {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hol-mega-item-arrow {
+  color: #c62828;
+  font-size: 15px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: 0.3s ease;
+}
+
+.hol-mega-item:hover .hol-mega-item-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+
+/* ================================
+   MEGA MENU FOOTER
+================================ */
+
+.hol-mega-footer {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 20px;
+  background: #f5f5f5;
+}
+
+.hol-mega-footer > span {
+  color: #555555;
+  font-size: 12px;
+}
+
+.hol-mega-footer a {
+  color: #c62828;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hol-mega-footer a span {
+  margin-left: 5px;
+}
+
+
+/* ================================
+   CONSULTATION BUTTON
+================================ */
+
+.hol-consult-button {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  flex-shrink: 0;
+  padding: 12px 17px;
+  background: #c62828;
+  color: #ffffff;
+  border: 1px solid #c62828;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.hol-button-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.hol-consult-button:hover {
+  background: #a51d1d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(198, 40, 40, 0.2);
+}
+
+.hol-consult-button:hover .hol-button-arrow {
   transform: translate(3px, -3px);
 }
 
-/* =========================================
-   MOBILE MENU BUTTON
-========================================= */
-
+.hol-mobile-consult,
 .hol-menu-toggle {
   display: none;
-  width: 45px;
-  height: 45px;
-  align-items: center;
-  justify-content: center;
-  color: #7b1119;
-  background: #f8f3f1;
-  border: 1px solid #eadbd8;
-  border-radius: 7px;
-  cursor: pointer;
 }
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
 
-.hol-mobile-menu {
-  display: none;
+/* ================================
+   HEADER ANIMATION
+================================ */
+
+@keyframes holHeaderIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* =========================================
+
+/* ================================
    TABLET
-========================================= */
+================================ */
 
-@media (max-width: 1250px) {
+@media (max-width: 1200px) and (min-width: 1001px) {
+
   .hol-navbar-inner {
-    width: calc(100% - 48px);
-    gap: 20px;
+    gap: 14px;
   }
 
   .hol-brand {
-    flex-basis: 260px;
+    width: 240px;
   }
 
-  .hol-brand-logo {
-    max-width: 260px;
-    height: 75px;
+  .hol-navigation {
+    gap: 13px;
   }
 
-  .hol-desktop-nav {
-    gap: 12px;
-  }
-
-  .hol-nav-link {
+  .hol-nav-link,
+  .hol-practice-button {
     font-size: 12px;
   }
 
-  .hol-nav-cta {
-    padding: 0 13px;
-    font-size: 12px;
+  .hol-consult-button {
+    padding: 12px;
   }
+
 }
 
-/* =========================================
-   MOBILE AND SMALL TABLET
-========================================= */
 
-@media (max-width: 1050px) {
-  .hol-navbar-inner {
-    width: calc(100% - 40px);
-    min-height: 88px;
+/* ================================
+   MOBILE NAVIGATION
+================================ */
+
+@media (max-width: 1000px) {
+
+  .hol-container {
+    padding: 0 18px;
   }
 
-  .hol-brand {
-    flex-basis: 270px;
+  .hol-topbar-inner {
+    justify-content: center;
+    min-height: 38px;
   }
 
-  .hol-brand-logo {
-    max-width: 270px;
-    height: 72px;
-  }
-
-  .hol-desktop-nav,
-  .hol-navbar-inner > .hol-nav-cta {
+  .hol-topbar-right {
     display: none;
   }
 
-  .hol-menu-toggle {
-    display: flex;
+  .hol-navbar-inner {
+    min-height: 85px;
   }
 
-  .hol-mobile-menu {
+  .hol-brand {
+    width: 250px;
+  }
+
+  .hol-brand img {
+    max-height: 65px;
+  }
+
+  .hol-consult-button {
+    display: none;
+  }
+
+  /* MOBILE TOGGLE */
+
+  .hol-menu-toggle {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    background: #111111;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .hol-menu-toggle span {
+    width: 22px;
+    height: 2px;
+    background: #ffffff;
+    transition: 0.3s ease;
+  }
+
+  .hol-menu-toggle.is-open span:first-child {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hol-menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hol-menu-toggle.is-open span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* MOBILE NAVIGATION PANEL */
+
+  .hol-navigation {
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
-    display: block;
+    max-height: calc(100vh - 125px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 20px;
     background: #ffffff;
-    border-top: 1px solid #eee7e2;
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px);
     pointer-events: none;
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease,
-      visibility 0.3s ease;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
   }
 
-  .hol-mobile-menu.is-open {
+  .hol-navigation.is-open {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
+  }
+
+  .hol-navigation > .hol-nav-link {
+    width: 100%;
+    padding: 14px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .hol-navigation .hol-nav-link::after {
+    display: none;
+  }
+
+  /* MOBILE PRACTICE MENU */
+
+  .hol-practice {
+    width: 100%;
+  }
+
+  .hol-practice-trigger {
+    width: 100%;
+  }
+
+  .hol-practice-button {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .hol-practice-button::after {
+    display: none;
+  }
+
+  .hol-practice-arrow {
+    width: 35px;
+    height: 25px;
+  }
+
+  /* MOBILE MEGA MENU */
+
+  .hol-mega-menu {
+    position: static;
+    left: auto;
+    width: 100%;
+    padding: 10px 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    display: none;
+  }
+
+  .hol-practice.is-expanded .hol-mega-menu {
+    display: block;
+  }
+
+  .hol-practice:hover .hol-mega-menu,
+  .hol-practice:focus-within .hol-mega-menu {
+    opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 
-  .hol-mobile-nav {
-    width: min(100% - 40px, 700px);
-    margin: 0 auto;
-    padding: 15px 0 22px;
-    display: flex;
+  .hol-mega-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hol-mega-intro {
+    padding: 18px;
+  }
+
+  .hol-mega-intro h3 {
+    margin: 12px 0 8px;
+    font-size: 22px;
+  }
+
+  .hol-mega-view-all {
+    margin-top: 12px;
+  }
+
+  .hol-mega-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .hol-mega-item {
+    min-height: 75px;
+  }
+
+  .hol-mega-item-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hol-mega-footer {
     flex-direction: column;
+    align-items: flex-start;
   }
 
-  .hol-mobile-link {
-    flex: 1;
-    min-height: 54px;
+  /* MOBILE CONSULTATION */
+
+  .hol-mobile-consult {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 14px;
-    color: #211f1e;
-    border-bottom: 1px solid #eee9e5;
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.3s ease, background 0.3s ease;
-  }
-
-  .hol-mobile-link:hover,
-  .hol-mobile-link.hol-nav-active {
-    color: #8c171b;
-    background: #faf5f3;
-  }
-
-  /* Mobile Practice Areas */
-
-  .hol-mobile-practice-header {
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid #eee9e5;
-  }
-
-  .hol-mobile-practice-header .hol-mobile-link {
-    border-bottom: none;
-  }
-
-  .hol-mobile-dropdown-toggle {
-    width: 50px;
-    height: 54px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #8c171b;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-  }
-
-  .hol-mobile-dropdown-toggle .hol-nav-chevron {
-    transform: rotate(45deg);
-  }
-
-  .hol-mobile-dropdown-toggle.is-open .hol-nav-chevron {
-    transform: rotate(225deg);
-    margin-top: 5px;
-  }
-
-  .hol-mobile-submenu {
-    max-height: 0;
-    overflow: hidden;
-    padding-left: 15px;
-    background: #faf8f6;
-    transition: max-height 0.35s ease;
-  }
-
-  .hol-mobile-submenu.is-open {
-    max-height: 650px;
-  }
-
-  .hol-mobile-submenu-link {
-    min-height: 43px;
-    padding: 10px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    color: #55504c;
-    border-bottom: 1px solid #eee9e5;
-    font-family: "DM Sans", sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
-    text-decoration: none;
-    transition: all 0.25s ease;
-  }
-
-  .hol-mobile-submenu-link:hover,
-  .hol-mobile-submenu-link.hol-submenu-active {
-    color: #8c171b;
-    background: #f4eeeb;
-  }
-
-  .hol-mobile-submenu-link svg {
-    flex-shrink: 0;
-    color: #b58a39;
-  }
-
-  /* Mobile CTA */
-
-  .hol-mobile-cta {
-    min-height: 50px;
-    margin-top: 18px;
-    padding: 0 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    margin-top: 15px;
+    padding: 15px;
+    background: #c62828;
     color: #ffffff;
-    background: linear-gradient(135deg, #941c22, #650d14);
-    border: 1px solid #d6a84b;
-    border-radius: 7px;
-    font-family: "DM Sans", sans-serif;
+    border-radius: 5px;
+    text-decoration: none;
     font-size: 13px;
     font-weight: 700;
-    text-decoration: none;
   }
+
 }
 
-/* =========================================
-   PHONE
-========================================= */
 
-@media (max-width: 600px) {
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+  .hol-container {
+    padding: 0 14px;
+  }
+
+  .hol-topbar-left {
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .hol-topbar-left a {
+    font-size: 12px;
+  }
+
   .hol-navbar-inner {
-    width: calc(100% - 30px);
-    min-height: 76px;
-    gap: 12px;
+    min-height: 75px;
   }
 
   .hol-brand {
-    flex-basis: 230px;
+    width: 210px;
   }
 
-  .hol-brand-logo {
-    max-width: 230px;
-    height: 65px;
-  }
-
-  .hol-menu-toggle {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-  }
-
-  .hol-mobile-nav {
-    width: calc(100% - 30px);
-  }
-}
-
-/* =========================================
-   SMALL PHONE
-========================================= */
-
-@media (max-width: 380px) {
-  .hol-navbar-inner {
-    width: calc(100% - 24px);
-    min-height: 70px;
-  }
-
-  .hol-brand {
-    flex-basis: 205px;
-  }
-
-  .hol-brand-logo {
-    max-width: 205px;
-    height: 58px;
+  .hol-brand img {
+    max-height: 58px;
   }
 
   .hol-menu-toggle {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
   }
+
 }
 
-/* =========================================
+
+/* ================================
    ACCESSIBILITY
-========================================= */
-
-.hol-navbar a:focus-visible,
-.hol-menu-toggle:focus-visible,
-.hol-mobile-dropdown-toggle:focus-visible {
-  outline: 3px solid #d6a84b;
-  outline-offset: 4px;
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
+================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  .hol-navbar *,
-  .hol-navbar *::before,
-  .hol-navbar *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+
+  .hol-header,
+  .hol-header *,
+  .hol-header *::before,
+  .hol-header *::after {
+    animation: none !important;
+    transition: none !important;
   }
+
 }

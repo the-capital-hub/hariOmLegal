@@ -1,18 +1,18 @@
-import React from "react";
+
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  Award,
+  ArrowRight,
   ArrowUpRight,
   Scale,
-  ShieldCheck,
   MessagesSquare,
   BookOpen,
+  ShieldCheck,
 } from "lucide-react";
+
 import "./OurTeam.css";
 
-import team1 from "../../assets/about/team-consultation.png";
 import team2 from "../../assets/about/team-library.png";
-import team3 from "../../assets/about/team-meeting.png";
 
 import founder from "../../assets/team/Founder.png";
 import Chithra from "../../assets/team/Chithra.png";
@@ -21,51 +21,7 @@ import Sandeep from "../../assets/team/Sandeep.png";
 import Prajual from "../../assets/team/Prajual.png";
 import Vijay from "../../assets/team/Vijay.png";
 import Shakir from "../../assets/team/Shakir.png";
-
-const teamMembers = [
-  {
-    name: "Chithra Jeyan",
-    role: "Associate",
-    description:
-      "Supporting clients with careful attention across the firm's legal practice areas.",
-    image: Chithra,
-  },
-  {
-    name: "Sriram S",
-    role: "Associate",
-    description:
-      "Contributing to legal advisory, preparation and client representation.",
-    image: Sriram,
-  },
-  {
-    name: "Sandeep K S",
-    role: "Associate",
-    description:
-      "Supporting legal matters with diligence and a client focused approach.",
-    image: Sandeep,
-  },
-  {
-    name: "Prajual S",
-    role: "Associate",
-    description:
-      "Working collaboratively to understand client needs and legal requirements.",
-    image: Prajual,
-  },
-  {
-    name: "S Vijay Kumar",
-    role: "Associate",
-    description:
-      "Supporting legal research, preparation and client service.",
-    image: Vijay,
-  },
-  {
-    name: "Md. Shakir Hussain",
-    role: "Associate",
-    description:
-      "Contributing to thoughtful legal support and client relationships.",
-    image: Shakir,
-  },
-];
+import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
 const principles = [
   {
@@ -98,53 +54,129 @@ const principles = [
   },
 ];
 
-function Eyebrow({ children, light = false }) {
-  return (
-    <span
-      className={`team-eyebrow ${
-        light ? "team-eyebrow-light" : ""
-      }`}
-    >
-      <span aria-hidden="true" />
-      {children}
-    </span>
-  );
+const teamMembers = [
+  {
+    name: "Chithra Jeyan",
+    role: "Associate",
+    description:
+      "Part of the Hari Om Legal team, supporting clients across the firm's legal practice areas.",
+    image: Chithra,
+  },
+  {
+    name: "Sriram S",
+    role: "Associate",
+    description:
+      "Associate at Hari Om Legal, contributing to legal advisory and client representation.",
+    image: Sriram,
+  },
+  {
+    name: "Sandeep K S",
+    role: "Associate",
+    description:
+      "Associate at Hari Om Legal, supporting the firm's legal matters and client requirements.",
+    image: Sandeep,
+  },
+  {
+    name: "Prajual S",
+    role: "Associate",
+    description:
+      "Associate at Hari Om Legal, contributing to the firm's client focused legal practice.",
+    image: Prajual,
+  },
+  {
+    name: "S Vijay Kumar",
+    role: "Associate",
+    description:
+      "Associate at Hari Om Legal, supporting legal matters and client representation.",
+    image: Vijay,
+  },
+  {
+    name: "Md. Shakir Hussain",
+    role: "Associate",
+    description:
+      "Associate at Hari Om Legal, supporting clients and the firm's legal practice.",
+    image: Shakir,
+  },
+];
+
+function useTeamReveal() {
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+
+    const elements = page.querySelectorAll("[data-reveal]");
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      elements.forEach((element) => {
+        element.classList.add("team-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("team-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return pageRef;
 }
 
 export default function OurTeam() {
+  const pageRef = useTeamReveal();
+
   return (
-    <main className="our-team-page">
-      {/* Hero */}
+    <main className="our-team-page" ref={pageRef}>
+
+      {/* HERO */}
+
       <section
         className="team-hero"
         aria-labelledby="team-hero-title"
       >
         <div className="team-hero-image" aria-hidden="true" />
-        <div className="team-hero-grain" aria-hidden="true" />
+        <div className="team-hero-overlay" aria-hidden="true" />
 
         <div className="team-hero-content">
-          <Eyebrow light>
-            HARI OM LEGAL · OUR PEOPLE
-          </Eyebrow>
+          <div data-reveal="up">
+            <Eyebrow>HARI OM LEGAL · OUR PEOPLE</Eyebrow>
+          </div>
 
-          <h1 id="team-hero-title">
+          <h1 id="team-hero-title" data-reveal="up">
             Good counsel
             <br />
             begins with <em>good people.</em>
           </h1>
 
-          <p className="team-hero-lead">
+          <p className="team-hero-lead" data-reveal="up">
             A committed team bringing care, preparation and
             perspective to every client relationship.
           </p>
 
-          <div className="team-hero-actions">
-            <a
-              href="/contact"
-              className="team-primary-button"
-            >
+          <div className="team-hero-actions" data-reveal="up">
+            <a href="#team-directory" className="team-primary-button">
               Meet the team
-              <ArrowUpRight size={17} />
+              <ArrowRight size={17} />
             </a>
 
             <span className="team-hero-caption">
@@ -155,78 +187,43 @@ export default function OurTeam() {
 
         <div className="team-hero-side-note">
           <span>01</span>
-          <i aria-hidden="true" />
+          <i />
           THE PEOPLE BEHIND THE PRACTICE
         </div>
       </section>
 
-      {/* Introduction */}
-      {/* <section
-        className="team-intro"
-        aria-labelledby="team-intro-title"
-      >
-        <div className="team-intro-kicker">
-          <span>OUR APPROACH</span>
-          <span className="team-kicker-line" />
-        </div>
+      {/* PROFESSIONAL PRINCIPLES */}
 
-        <div className="team-intro-main">
-          <h2 id="team-intro-title">
-            Legal experience, with a{" "}
-            <em>human perspective.</em>
-          </h2>
-
-          <p>
-            Every matter has its own context. We listen carefully,
-            work through the details and help clients understand
-            their options with clarity and confidence.
-          </p>
-        </div>
-
-        <figure className="team-intro-photo">
-          <img
-            src={team3}
-            alt="Legal professionals discussing a matter"
-            loading="lazy"
-          />
-
-          <figcaption>
-            <span>HARI OM LEGAL</span>
-            <span>Built on trust and diligence</span>
-          </figcaption>
-        </figure>
-      </section> */}
-
-      {/* Principles */}
-      <section
-        className="team-principles"
-        aria-label="Our professional principles"
-      >
-        <div className="team-principles-heading">
-          <Eyebrow dark>WHAT GUIDES US</Eyebrow>
+      <section className="team-principles">
+        <div className="team-principles-heading" data-reveal="up">
+          <div className="team-principles-label">
+            <Eyebrow>WHAT GUIDES US</Eyebrow>
+          </div>
 
           <h2>
-            Principles that shape{" "}
-            <em>our practice.</em>
+            Principles that shape <em>our practice.</em>
           </h2>
         </div>
 
         <div className="team-principles-grid">
-          {principles.map((item) => {
+          {principles.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <article
                 className="team-principle"
                 key={item.title}
+                data-reveal="up"
+                style={{
+                  "--team-delay": `${index * 100}ms`,
+                }}
               >
-                <div className="team-principle-top">
-                  
-                     <Icon size={23} strokeWidth={1.5} />
+                <div className="team-principle-icon">
+                  <Icon size={26} strokeWidth={1.7} />
+                </div>
 
-                  
-                 
-                  <span>{item.number}</span>
+                <div className="team-principle-number">
+                  {item.number}
                 </div>
 
                 <h3>{item.title}</h3>
@@ -237,31 +234,15 @@ export default function OurTeam() {
         </div>
       </section>
 
-      {/* Team directory */}
-      <section
-        className="team-directory"
-        id="team-directory"
-        aria-labelledby="team-directory-title"
-      >
-        <div className="team-directory-heading">
-          <div>
-            <Eyebrow>THE PEOPLE</Eyebrow>
+      {/* FOUNDER SPOTLIGHT */}
 
-            <h2 id="team-directory-title">
-              Meet the <em>team.</em>
-            </h2>
-          </div>
-
-          <p>
-            Different perspectives, one shared commitment to
-            thoughtful legal service and meaningful client
-            relationships.
-          </p>
-        </div>
-
-        {/* Founder feature */}
+      <section className="team-founder-section">
         <article className="team-founder-feature">
-          <div className="team-founder-photo">
+
+          <div
+            className="team-founder-photo"
+            data-reveal="left"
+          >
             <img
               src={founder}
               alt="Prabhu N Savanur, Founder of Hari Om Legal"
@@ -273,46 +254,74 @@ export default function OurTeam() {
             </span>
           </div>
 
-          <div className="team-founder-content">
-            <span className="team-member-role">
-              FOUNDER
-            </span>
+          <div
+            className="team-founder-content"
+            data-reveal="right"
+          >
+            <span className="team-member-role">FOUNDER</span>
 
-            <h3>Prabhu N Savanur</h3>
+            <h2>Prabhu N Savanur</h2>
 
-            <p>
-              Providing leadership and strategic direction to
-              Hari Om Legal, with a focus on professional standards
-              and client trust.
+            <p className="team-founder-qualification">
+              B.Com., LL.B.
             </p>
 
-            <div className="team-founder-award">
-              <span className="team-award-icon">
-                <Award size={21} strokeWidth={1.6} />
-              </span>
+            <span className="team-founder-divider" />
 
-              <span>
-                <strong>Best Legal Mentor</strong>
-                <small>
-                  Karnataka Educational Awards 2026
-                </small>
-              </span>
+            <p className="team-founder-description">
+              Founder of Hari Om Legal, providing leadership
+              and strategic direction to the firm.
+            </p>
+
+            <div className="team-founder-values">
+              <Scale size={34} strokeWidth={1.5} />
+
+              <div>
+                <strong>Leadership</strong>
+                <strong>Integrity</strong>
+                <strong>Service</strong>
+              </div>
             </div>
-
-            <span className="team-founder-signature">
-              Leadership · Integrity · Service
-            </span>
           </div>
-        </article>
 
-        {/* Associates */}
+        </article>
+      </section>
+
+      {/* TEAM MEMBERS */}
+
+      <section
+        className="team-directory"
+        id="team-directory"
+        aria-labelledby="team-directory-title"
+      >
+        <div className="team-directory-heading">
+          <div data-reveal="up">
+            <Eyebrow>THE PEOPLE</Eyebrow>
+
+            <h2 id="team-directory-title">
+              Meet <em>the team.</em>
+            </h2>
+          </div>
+
+          <div className="team-directory-description" data-reveal="up">
+            <span />
+
+            <p>
+              Different perspectives, one shared commitment to
+              thoughtful legal service and meaningful client
+              relationships.
+            </p>
+          </div>
+        </div>
+
         <div className="team-members-grid">
           {teamMembers.map((member, index) => (
             <article
               className="team-member-card"
               key={member.name}
+              data-reveal="up"
               style={{
-                "--team-delay": `${index * 55}ms`,
+                "--team-delay": `${index * 80}ms`,
               }}
             >
               <div className="team-member-image">
@@ -321,103 +330,95 @@ export default function OurTeam() {
                   alt={member.name}
                   loading="lazy"
                 />
-
-                <span className="team-member-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <span
-                  className="team-member-image-arrow"
-                  aria-hidden="true"
-                >
-                  <a href="/contact">
-                  <ArrowUpRight size={18} />
-                  </a>
-                  
-                </span>
               </div>
 
               <div className="team-member-copy">
+                <h3>{member.name}</h3>
+
                 <span className="team-member-role">
                   {member.role}
                 </span>
 
-                <h3>{member.name}</h3>
+                <span className="team-member-divider" />
+
                 <p>{member.description}</p>
               </div>
+
+              <span className="team-member-arrow" aria-hidden="true">
+                <ArrowUpRight size={19} />
+              </span>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Commitment */}
-      <section
-        className="team-commitment"
-        aria-labelledby="team-commitment-title"
-      >
-        <div className="team-commitment-photo">
+      {/* OUR COMMITMENT */}
+
+      <section className="team-commitment">
+        <div
+          className="team-commitment-photo"
+          data-reveal="left"
+        >
           <img
             src={team2}
-            alt="Legal research materials and reference books"
+            alt="Legal research and reference books"
             loading="lazy"
           />
         </div>
 
-        <div className="team-commitment-content">
+        <div
+          className="team-commitment-content"
+          data-reveal="right"
+        >
           <Eyebrow>OUR COMMITMENT</Eyebrow>
 
-          <h2 id="team-commitment-title">
+          <h2>
             Every matter deserves{" "}
             <em>careful attention.</em>
           </h2>
 
           <p>
-            We approach each engagement with diligence and
-            responsibility. Our aim is to help clients understand
-            their circumstances, consider available options and
-            decide on their next steps.
+            We approach every engagement with dedication,
+            precision and a strong sense of responsibility,
+            whether assisting an individual with a personal
+            dispute or advising an organisation on a complex
+            commercial matter.
           </p>
 
-          <Link
-            to="/approach"
-            className="team-text-link"
-          >
+          <Link to="/about" className="team-text-link">
             Explore our approach
-            <ArrowUpRight size={17} />
+            <ArrowRight size={17} />
           </Link>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section
-        className="team-cta"
-        aria-labelledby="team-cta-title"
-      >
+      {/* FINAL CTA */}
+
+      <section className="team-cta">
         <div className="team-cta-image" aria-hidden="true" />
+        <div className="team-cta-overlay" aria-hidden="true" />
 
-        <div className="team-cta-content">
-          <Eyebrow light>START A CONVERSATION</Eyebrow>
+        <div className="team-cta-content" data-reveal="up">
+          <Eyebrow>START A CONVERSATION</Eyebrow>
 
-          <h2 id="team-cta-title">
+          <h2>
             A clearer way <em>forward.</em>
           </h2>
 
           <p>
-            Tell us what you need help with. Our team is ready to
-            listen and discuss the next steps.
+            Tell us what you need help with. Our team is ready
+            to listen and discuss the next steps.
           </p>
 
-          <Link
-            to="/contact"
-            className="team-primary-button"
-          >
+          <Link to="/contact" className="team-primary-button">
             Discuss your matter
-            <ArrowUpRight size={17} />
+            <ArrowRight size={17} />
           </Link>
         </div>
 
         <span className="team-cta-mark">H / O</span>
       </section>
+
     </main>
   );
 }

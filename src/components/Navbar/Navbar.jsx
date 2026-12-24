@@ -1,357 +1,365 @@
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-
-import {
-  Menu,
-  X,
-  ArrowUpRight,
-} from "lucide-react";
-
-import logo from "../../assets/hol-logo.png";
 import "./Navbar.css";
+import { FaInstagram } from "react-icons/fa";
+import { color } from "motion";
 
-const navLinks = [
-  { name: "Home", to: "/" },
-  { name: "About Us", to: "/about" },
-  { name: "Practice Areas", to: "/practice-areas" },
-  { name: "Our Approach", to: "/approach" },
-  { name: "Team", to: "/our-team" },
-  { name: "Our Offices", to: "/offices" },
-  { name: "Contact", to: "/contact" },
+const practices = [
+  {
+    number: "01",
+    title: "Family Law",
+    description:
+      "Matrimonial matters, custody, maintenance and family disputes.",
+    path: "/services/family-law",
+  },
+  {
+    number: "02",
+    title: "Civil Litigation & Dispute Resolution",
+    description:
+      "Property disputes, civil suits, injunctions and mediation.",
+    path: "/services/civil-litigation",
+  },
+  {
+    number: "03",
+    title: "Corporate Law & Advisory",
+    description:
+      "Business formation, governance, compliance and legal advisory.",
+    path: "/services/corporate-law",
+  },
+  {
+    number: "04",
+    title: "Commercial Law & Contract Management",
+    description:
+      "Commercial agreements, contracts, negotiations and settlements.",
+    path: "/services/commercial-law",
+  },
+  {
+    number: "05",
+    title: "Criminal Law & Defence",
+    description:
+      "Criminal defence, bail matters, complaints and appeals.",
+    path: "/services/criminal-law",
+  },
+  {
+    number: "06",
+    title: "Intellectual Property Rights",
+    description:
+      "Trademarks, copyrights, patents and brand protection.",
+    path: "/services/intellectual-property",
+  },
 ];
 
-const practiceLinks = [
-  {
-    name: "Constitutional Law",
-    to: "/practice-areas/constitutional-law",
-  },
-  {
-    name: "Civil Law",
-    to: "/practice-areas/civil-law",
-  },
-  {
-    name: "Criminal Law",
-    to: "/practice-areas/criminal-law",
-  },
-  {
-    name: "Corporate & Commercial Law",
-    to: "/practice-areas/corporate-commercial-law",
-  },
-  {
-    name: "Real Estate & Property Law",
-    to: "/practice-areas/real-estate-property-law",
-  },
-  {
-    name: "Family Law",
-    to: "/practice-areas/family-law",
-  },
-  {
-    name: "Dispute Resolution",
-    to: "/practice-areas/dispute-resolution",
-  },
-  {
-    name: "Regulatory & Compliance",
-    to: "/practice-areas/regulatory-compliance",
-  },
-  {
-    name: "Supreme Court Litigation & SLPs",
-    to: "/practice-areas/supreme-court-litigation-slps",
-  },
+const navigation = [
+  { label: "Home", path: "/" },
+  { label: "About Us", path: "/about" },
+  { label: "Our Team", path: "/team" },
+  { label: "Achievements", path: "/achievements" },
+  { label: "Contact", path: "/contact" },
 ];
 
-const WHATSAPP = "https://wa.me/918123838480";
+const Navbar = () => {
+  const location = useLocation();
 
-export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [practiceOpen, setPracticeOpen] = useState(false);
 
-  const location = useLocation();
+  const isPracticeActive = location.pathname.startsWith("/services");
 
-  const closeMenu = () => {
+  const closeMenus = () => {
     setMenuOpen(false);
     setPracticeOpen(false);
   };
 
-  const isPracticeActive = () => {
-    return (
-      location.pathname === "/practice-areas" ||
-      location.pathname.startsWith("/practice-areas/")
-    );
-  };
-
-  const isActive = (item) => {
-    const pathname = location.pathname;
-    const hash = location.hash;
-
-    if (item.to === "/") {
-      return pathname === "/" && !hash;
-    }
-
-    if (item.to === "/practice-areas") {
-      return isPracticeActive();
-    }
-
-    if (item.to === "/about") {
-      return pathname === "/about";
-    }
-
-    if (item.to === "/approach") {
-      return (
-        pathname === "/approach" ||
-        (pathname === "/" && hash === "#approach")
-      );
-    }
-
-    return pathname === item.to;
+  const togglePractice = () => {
+    setPracticeOpen((prev) => !prev);
   };
 
   return (
-    <header className="hol-navbar">
+    <header className="hol-header">
 
-      <div className="hol-navbar-inner">
+      {/* TOP CONTACT BAR */}
 
-        {/* Brand Logo */}
+      <div className="hol-topbar">
+        <div className="hol-container hol-topbar-inner">
 
-        <Link
-          to="/"
-          className="hol-brand"
-          onClick={closeMenu}
-          aria-label="Hari Om Legal homepage"
-        >
-          <img
-            src={logo}
-            alt="Hari Om Legal"
-            className="hol-brand-logo"
-          />
-        </Link>
+          <div className="hol-topbar-left">
 
-        {/* Desktop Navigation */}
+            <a href="tel:+918123838480">
+              <span className="hol-top-icon">☎</span>
+              +91 81238 38480
+            </a>
 
-        <nav
-          className="hol-desktop-nav"
-          aria-label="Main navigation"
-        >
-          {navLinks.map((item) => {
+            <a href="mailto:info@hariomlegal.in">
+              <span className="hol-top-icon">✉</span>
+              info@hariomlegal.in
+            </a>
 
-            if (item.to === "/practice-areas") {
-              return (
-                <div
-                  className="hol-nav-dropdown"
-                  key={item.to}
-                >
-                  <Link
-                    to={item.to}
-                    className={`hol-nav-link ${
-                      isActive(item) ? "hol-nav-active" : ""
-                    }`}
-                    aria-haspopup="true"
-                  >
-                    {item.name}
+          </div>
 
-                    <span className="hol-nav-chevron" />
-                  </Link>
+          <div className="hol-topbar-right">
 
-                  <div className="hol-dropdown-menu">
-                    {practiceLinks.map((practice) => (
-                      <Link
-                        key={practice.to}
-                        to={practice.to}
-                        className={`hol-dropdown-link ${
-                          location.pathname === practice.to
-                            ? "hol-dropdown-active"
-                            : ""
-                        }`}
-                      >
-                        <span>{practice.name}</span>
-                        <ArrowUpRight size={15} />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              );
-            }
+            <span className="hol-office-text">
+              Bengaluru | Pune | Hyderabad | Chennai
+            </span>
 
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`hol-nav-link ${
-                  isActive(item) ? "hol-nav-active" : ""
-                }`}
-                aria-current={
-                  isActive(item) ? "page" : undefined
-                }
+            <div className="hol-social-links">
+
+              <a
+                href="https://www.linkedin.com/company/hari-om-legal/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
               >
-                {item.name}
-              </Link>
-            );
-          })}
-        </nav>
+                in
+              </a>
 
-        {/* Consultation CTA */}
+              <a
+                href="https://www.instagram.com/hariom_legal/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <FaInstagram/>
+              </a>
 
-        <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hol-nav-cta"
-        >
-          <span className="hol-cta-icon">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" />
-              <path d="M9 9a1 1 0 0 1 1-1h.5l1 2-1 1a5 5 0 0 0 2.5 2.5l1-1 2 1v.5a1 1 0 0 1-1 1A7 7 0 0 1 9 9z" />
-            </svg>
-          </span>
+            </div>
 
-          <span className="hol-cta-text">
-            Consult an Expert
-          </span>
+          </div>
 
-          <ArrowUpRight
-            size={17}
-            className="hol-cta-arrow"
-          />
-        </a>
-
-        {/* Mobile Menu Toggle */}
-
-        <button
-          type="button"
-          className="hol-menu-toggle"
-          onClick={() => {
-            setMenuOpen((open) => !open);
-            setPracticeOpen(false);
-          }}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="hol-mobile-menu"
-        >
-          {menuOpen ? (
-            <X size={25} />
-          ) : (
-            <Menu size={25} />
-          )}
-        </button>
-
+        </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* MAIN NAVIGATION */}
 
-      <div
-        id="hol-mobile-menu"
-        className={`hol-mobile-menu ${
-          menuOpen ? "is-open" : ""
-        }`}
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
-      >
-        <nav
-          className="hol-mobile-nav"
-          aria-label="Mobile navigation"
-        >
+      <nav className="hol-navbar">
+        <div className="hol-container hol-navbar-inner">
 
-          {navLinks.map((item) => {
+          {/* LOGO */}
 
-            if (item.to === "/practice-areas") {
-              return (
-                <div
-                  className="hol-mobile-dropdown"
-                  key={item.to}
+          <Link
+            to="/"
+            className="hol-brand"
+            onClick={closeMenus}
+          >
+            <img
+              src="/images/hari-om-legal-logo.png"
+              alt="Hari Om Legal"
+            />
+          </Link>
+
+          {/* NAVIGATION LINKS */}
+
+          <div
+            className={`hol-navigation ${
+              menuOpen ? "is-open" : ""
+            }`}
+          >
+
+            {navigation.slice(0, 2).map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={closeMenus}
+                className={`hol-nav-link ${
+                  location.pathname === item.path
+                    ? "is-active"
+                    : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            {/* OUR PRACTICES */}
+
+            <div
+              className={`hol-practice ${
+                practiceOpen ? "is-expanded" : ""
+              }`}
+            >
+
+              <div className="hol-practice-trigger">
+
+                <button
+                  type="button"
+                  className={`hol-practice-button ${
+                    isPracticeActive ? "is-active" : ""
+                  }`}
+                  onClick={togglePractice}
+                  aria-expanded={practiceOpen}
+                  aria-haspopup="true"
                 >
-                  <div className="hol-mobile-practice-header">
+                  Our Practices
+
+                  <span className="hol-practice-arrow">
+                    <span></span>
+                  </span>
+
+                </button>
+
+              </div>
+
+              {/* MEGA MENU */}
+
+              <div className="hol-mega-menu">
+
+                <div className="hol-mega-content">
+
+                  {/* INTRO PANEL */}
+
+                  <div className="hol-mega-intro">
+
+                    <span className="hol-eyebrow">
+                      OUR LEGAL EXPERTISE
+                    </span>
+
+                    <h3 style={{color:"white"}}>
+                      Comprehensive Legal
+                      <span> Solutions</span>
+                    </h3>
+
+                    <p>
+                      Strategic legal guidance and professional
+                      representation across diverse practice areas.
+                    </p>
 
                     <Link
-                      to={item.to}
-                      className={`hol-mobile-link ${
-                        isActive(item) ? "hol-nav-active" : ""
-                      }`}
-                      onClick={closeMenu}
+                      to="/our-practices"
+                      className="hol-mega-view-all"
+                      onClick={closeMenus}
                     >
-                      <span>{item.name}</span>
+                      Explore All Services
+                      <span>↗</span>
                     </Link>
-
-                    <button
-                      type="button"
-                      className={`hol-mobile-dropdown-toggle ${
-                        practiceOpen ? "is-open" : ""
-                      }`}
-                      onClick={() =>
-                        setPracticeOpen((open) => !open)
-                      }
-                      aria-label="Toggle practice areas"
-                      aria-expanded={practiceOpen}
-                    >
-                      <span className="hol-nav-chevron" />
-                    </button>
 
                   </div>
 
-                  <div
-                    className={`hol-mobile-submenu ${
-                      practiceOpen ? "is-open" : ""
-                    }`}
-                  >
-                    {practiceLinks.map((practice) => (
+                  {/* PRACTICE CARDS */}
+
+                  <div className="hol-mega-grid">
+
+                    {practices.map((practice) => (
                       <Link
-                        key={practice.to}
-                        to={practice.to}
-                        className={`hol-mobile-submenu-link ${
-                          location.pathname === practice.to
-                            ? "hol-submenu-active"
+                        key={practice.path}
+                        to={practice.path}
+                        className={`hol-mega-item ${
+                          location.pathname === practice.path
+                            ? "is-active"
                             : ""
                         }`}
-                        onClick={closeMenu}
+                        onClick={closeMenus}
                       >
-                        <span>{practice.name}</span>
-                        <ArrowUpRight size={15} />
+
+                        <span className="hol-mega-number">
+                          {practice.number}
+                        </span>
+
+                        <div className="hol-mega-item-content">
+
+                          <h4>{practice.title}</h4>
+
+                          <p>{practice.description}</p>
+
+                        </div>
+
+                        <span className="hol-mega-item-arrow">
+                          ↗
+                        </span>
+
                       </Link>
                     ))}
+
                   </div>
 
                 </div>
-              );
-            }
 
-            return (
+                {/* MEGA MENU FOOTER */}
+
+                <div className="hol-mega-footer">
+
+                  <span>
+                    Professional. Strategic. Client Focused.
+                  </span>
+
+                  <Link
+                    to="/contact"
+                    onClick={closeMenus}
+                  >
+                    Discuss Your Legal Requirements
+                    <span>↗</span>
+                  </Link>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            {/* REMAINING NAVIGATION */}
+
+            {navigation.slice(2).map((item) => (
               <Link
-                key={item.to}
-                to={item.to}
-                className={`hol-mobile-link ${
-                  isActive(item) ? "hol-nav-active" : ""
+                key={item.path}
+                to={item.path}
+                onClick={closeMenus}
+                className={`hol-nav-link ${
+                  location.pathname === item.path
+                    ? "is-active"
+                    : ""
                 }`}
-                onClick={closeMenu}
               >
-                <span>{item.name}</span>
-                <ArrowUpRight size={17} />
+                {item.label}
               </Link>
-            );
-          })}
+            ))}
 
-          {/* Mobile Consultation Button */}
+            {/* MOBILE CONSULTATION BUTTON */}
 
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hol-mobile-cta"
-            onClick={closeMenu}
+            <Link
+              to="/book-consultation"
+              className="hol-mobile-consult"
+              onClick={closeMenus}
+            >
+              Book a Consultation
+              <span>↗</span>
+            </Link>
+
+          </div>
+
+          {/* DESKTOP CONSULTATION BUTTON */}
+
+          <Link
+            to="/book-consultation"
+            className="hol-consult-button"
           >
-            <span>Consult an Expert</span>
-            <ArrowUpRight size={18} />
-          </a>
+            <span>Book a Consultation</span>
+            <span className="hol-button-arrow">↗</span>
+          </Link>
 
-        </nav>
-      </div>
+          {/* MOBILE MENU BUTTON */}
+
+          <button
+            type="button"
+            className={`hol-menu-toggle ${
+              menuOpen ? "is-open" : ""
+            }`}
+            onClick={() => {
+              setMenuOpen((prev) => !prev);
+              setPracticeOpen(false);
+            }}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+        </div>
+      </nav>
 
     </header>
   );
-}
+};
+
+export default Navbar;

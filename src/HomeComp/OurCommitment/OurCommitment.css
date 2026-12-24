@@ -1,0 +1,276 @@
+
+/* Main Section */
+
+.hol-commitment-section {
+  position: relative;
+  width: 100%;
+  padding: 25px 0;
+  background: #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle Courthouse Background */
+
+.hol-commitment-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36%;
+  height: 350px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.55) 100%
+    ),
+    url("/images/commitment-courthouse.jpg") center / cover no-repeat;
+  opacity: 0.16;
+}
+
+.hol-commitment-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Heading */
+
+.hol-commitment-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.hol-commitment-eyebrow {
+  display: block;
+  color: #111111;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+}
+
+.hol-commitment-heading-line {
+  display: block;
+  width: 75px;
+  height: 4px;
+  margin: 9px auto 12px;
+  background: #c62828;
+  border-radius: 10px;
+}
+
+.hol-commitment-heading h2 {
+  margin: 0;
+  color: #111111;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 3.7vw, 49px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hol-commitment-heading h2 span {
+  color: #c62828;
+}
+
+.hol-commitment-heading p {
+  max-width: 900px;
+  margin: 12px auto 0;
+  color: #555555;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Cards Grid */
+
+.hol-commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Individual Card */
+
+.hol-commitment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 290px;
+  padding: 18px 16px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #dddddd;
+  border-radius: 19px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hol-commitment-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198, 40, 40, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+/* Icon */
+
+.hol-commitment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  min-height: 76px;
+  margin-bottom: 10px;
+  color: #c62828;
+  background: #fff0ef;
+  border-radius: 50%;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hol-commitment-card:hover .hol-commitment-icon {
+  background: #fde1df;
+  transform: scale(1.05);
+}
+
+/* Card Heading */
+
+.hol-commitment-card h3 {
+  max-width: 230px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 9px;
+  color: #111111;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Card Description */
+
+.hol-commitment-card p {
+  max-width: 260px;
+  margin: 0;
+  color: #555555;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Small Red Accent */
+
+.hol-commitment-card-line {
+  display: block;
+  width: 75px;
+  height: 4px;
+  margin-top: auto;
+  padding-top: 0;
+  background: #c62828;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .hol-commitment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .hol-commitment-card {
+    min-height: 270px;
+  }
+
+  .hol-commitment-heading h2 {
+    font-size: 38px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .hol-commitment-container {
+    padding: 0 16px;
+  }
+
+  .hol-commitment-heading {
+    margin-bottom: 20px;
+  }
+
+  .hol-commitment-eyebrow {
+    font-size: 12px;
+  }
+
+  .hol-commitment-heading h2 {
+    font-size: 30px;
+  }
+
+  .hol-commitment-heading p {
+    font-size: 13px;
+  }
+
+  .hol-commitment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .hol-commitment-card {
+    min-height: 250px;
+    padding: 15px 10px;
+    border-radius: 14px;
+  }
+
+  .hol-commitment-icon {
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .hol-commitment-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .hol-commitment-card h3 {
+    min-height: 48px;
+    font-size: 17px;
+  }
+
+  .hol-commitment-card p {
+    font-size: 12px;
+  }
+
+  .hol-commitment-card-line {
+    width: 55px;
+    height: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hol-commitment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hol-commitment-card {
+    min-height: 225px;
+  }
+
+  .hol-commitment-heading h2 {
+    font-size: 27px;
+  }
+}
