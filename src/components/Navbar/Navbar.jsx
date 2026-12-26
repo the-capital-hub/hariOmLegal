@@ -46,7 +46,7 @@ const practices = [
     title: "Intellectual Property Rights",
     description:
       "Trademarks, copyrights, patents and brand protection.",
-    path: "/services/intellectual-property",
+    path: "/services/property-law",
   },
 ];
 

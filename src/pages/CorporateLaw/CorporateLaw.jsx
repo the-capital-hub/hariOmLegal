@@ -130,13 +130,7 @@ const CorporateLaw = () => {
 
         <div className="hol-corporate-container hol-corporate-hero-content">
 
-          <div className="hol-corporate-breadcrumb">
-            <a href="/">Home</a>
-            <span>/</span>
-            <a href="/practice-areas">Our Practices</a>
-            <span>/</span>
-            <strong>Corporate Law &amp; Advisory</strong>
-          </div>
+          
 
           <div className="hol-corporate-hero-text">
             <Eyebrow>PRACTICE AREA 03</Eyebrow>
@@ -210,7 +204,7 @@ const CorporateLaw = () => {
 
           <div className="hol-corporate-about-image hol-corporate-reveal">
             <img
-              src="/images/corporate-law/corporate-about.jpg"
+              src="/images/practices/corporate.png"
               alt="Corporate legal consultation meeting room"
               loading="lazy"
             />

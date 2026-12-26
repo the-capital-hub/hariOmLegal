@@ -134,7 +134,7 @@ function FamilyLaw() {
 
         <div className="hol-family-hero-image hol-family-reveal">
           <img
-            src="/images/family-law/family-hero.jpg"
+            src="/images/practices/family-hero.png"
             alt="Family law and legal consultation"
           />
         </div>
@@ -172,7 +172,7 @@ function FamilyLaw() {
       <section className="hol-family-about">
         <div className="hol-family-about-image hol-family-reveal">
           <img
-            src="/images/family-law/family-about.jpg"
+            src="/images/practices/family.png"
             alt="Legal support for family matters"
           />
           <span className="hol-family-image-corner hol-family-corner-one" />

@@ -163,7 +163,7 @@ function CivilLitigation() {
 
         <div className="hol-civil-hero-image hol-civil-reveal">
           <img
-            src="/images/civil-litigation/civil-hero.jpg"
+            src="/images/practices/civil-hero.png"
             alt="Judge gavel and civil law books"
           />
         </div>
@@ -210,7 +210,7 @@ function CivilLitigation() {
         <div className="hol-civil-about-image hol-civil-reveal">
 
           <img
-            src="/images/civil-litigation/civil-about.jpg"
+            src="/images/practices/civil.png"
             alt="Property law and civil dispute legal assistance"
           />
 

@@ -222,7 +222,7 @@ const CriminalLaw = () => {
 
           <div className="hol-criminal-about-image hol-criminal-reveal">
             <img
-              src="/images/criminal-law/criminal-about.jpg"
+              src="/images/practices/criminal.png"
               alt="Lawyer reviewing criminal case documents"
               loading="lazy"
             />

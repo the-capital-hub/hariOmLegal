@@ -149,7 +149,7 @@ const PropertyLaw = () => {
 
           <div className="hol-property-hero-image hol-property-reveal">
             <img
-              src="/images/property-law/property-hero.jpg"
+              src="/images/practices/property-hero.png"
               alt="Property documents and modern real estate architecture"
             />
             <div className="hol-property-image-caption">
@@ -193,7 +193,7 @@ const PropertyLaw = () => {
         <div className="hol-property-about-grid">
           <div className="hol-property-about-image hol-property-reveal">
             <img
-              src="/images/property-law/property-about.jpg"
+              src="/images/practices/property.png"
               alt="Modern residential property architecture"
             />
             <div className="hol-property-about-image-label">

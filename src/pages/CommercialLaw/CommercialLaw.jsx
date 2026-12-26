@@ -219,7 +219,7 @@ const CommercialLaw = () => {
 
           <div className="hol-commercial-about-image hol-commercial-reveal">
             <img
-              src="/images/commercial-law/commercial-about.jpg"
+              src="/images/practices/criminal.png"
               alt="Commercial legal consultation between business professionals"
               loading="lazy"
             />
