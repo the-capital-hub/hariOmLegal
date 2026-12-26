@@ -19,7 +19,7 @@ import {
 
 import "./PracticeAreas.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
-
+import PracticeAreasSection from "../../HomeComp/PracticeAreas/PracticeAreas";
 // const practiceAreas = [
 //   {
 //     id: "corporate-commercial",
@@ -184,6 +184,7 @@ const PracticeAreas = () => {
       </section>
 
       {/* PRACTICE AREA CARDS */}
+      <PracticeAreasSection />
       
      
       {/* WHY CHOOSE US */}

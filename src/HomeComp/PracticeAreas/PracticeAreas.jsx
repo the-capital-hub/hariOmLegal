@@ -44,7 +44,7 @@ const practiceAreas = [
     title: "Property Law & Real Estate",
     description:
       "Property transactions, title verification and real estate disputes.",
-    image: "/images/real-estate-property.jpg",
+    image: "/images/practices/property.png",
     icon: House,
     slug: "/services/property-law",
   },
