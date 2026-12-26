@@ -34,7 +34,7 @@
 .hol-criminal-hero-image {
   position: absolute;
   inset: 0 0 0 43%;
-  background-image: url("/images/criminal-law/criminal-hero.jpg");
+  background-image: url("/images/practices/criminal-hero.png");
   background-position: center;
   background-size: cover;
 }

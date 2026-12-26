@@ -343,7 +343,7 @@ function CivilLitigation() {
         <div className="hol-civil-justice-image hol-civil-reveal">
 
           <img
-            src="/images/civil-litigation/lady-justice.png"
+            src="/images/lady-justice.png"
             alt="Lady Justice statue representing fairness"
           />
 

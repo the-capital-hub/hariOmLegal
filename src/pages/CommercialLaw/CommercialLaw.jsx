@@ -344,7 +344,7 @@ const CommercialLaw = () => {
 
           <div className="hol-commercial-justice-image">
             <img
-              src="/images/commercial-law/commercial-justice.jpg"
+              src="/images/lady-justice.png"
               alt="Lady Justice statue with commercial contract documents"
               loading="lazy"
             />

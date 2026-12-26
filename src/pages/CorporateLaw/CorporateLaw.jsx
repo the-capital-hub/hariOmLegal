@@ -323,7 +323,7 @@ const CorporateLaw = () => {
 
           <div className="hol-corporate-justice-image">
             <img
-              src="/images/corporate-law/lady-justice.png"
+              src="/images/lady-justice.png"
               alt="Lady Justice statue"
               loading="lazy"
             />

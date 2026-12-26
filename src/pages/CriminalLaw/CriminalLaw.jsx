@@ -347,7 +347,7 @@ const CriminalLaw = () => {
 
           <div className="hol-criminal-justice-image">
             <img
-              src="/images/criminal-law/criminal-justice.jpg"
+              src="/images/lady-justice.png"
               alt="Lady Justice statue and legal books"
               loading="lazy"
             />

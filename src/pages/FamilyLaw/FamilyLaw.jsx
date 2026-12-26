@@ -274,7 +274,7 @@ function FamilyLaw() {
 
         <div className="hol-family-justice-image hol-family-reveal">
           <img
-            src="/images/family-law/lady-justice.png"
+            src="/images/lady-justice.png"
             alt="Lady Justice statue"
           />
         </div>

@@ -307,7 +307,7 @@ const PropertyLaw = () => {
 
           <div className="hol-property-why-image hol-property-reveal">
             <img
-              src="/images/property-law/property-justice.jpg"
+              src="/images/lady-justice.png"
               alt="Legal scales and law books"
             />
             <div className="hol-property-why-image-overlay">
