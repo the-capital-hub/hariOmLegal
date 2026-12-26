@@ -20,7 +20,7 @@ export default function Home() {
       <Hero/>
       
       <About/>
-      {/* <PracticeAreas/> */}
+      <PracticeAreas/>
       <WhyChooseUs/>
       <OurReach/>
       <OurCommitment/>

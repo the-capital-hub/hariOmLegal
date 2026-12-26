@@ -20,72 +20,72 @@ import {
 import "./PracticeAreas.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
-const practiceAreas = [
-  {
-    id: "corporate-commercial",
-    icon: Building2,
-    title: "Corporate & Commercial Law",
-    description:
-      "Legal support for businesses, contracts, compliance and corporate governance.",
-    path: "/practice-areas/corporate-commercial-law",
-  },
-  {
-    id: "civil-litigation",
-    icon: Scale,
-    title: "Civil Litigation",
-    description:
-      "Representation in a wide range of civil disputes and legal proceedings.",
-    path: "/practice-areas/civil-litigation",
-  },
-  {
-    id: "criminal-law",
-    icon: User2Icon,
-    title: "Criminal Law",
-    description:
-      "Defence, advisory and representation in criminal matters at all levels.",
-    path: "/practice-areas/criminal-law",
-  },
-  {
-    id: "property-real-estate",
-    icon: House,
-    title: "Property & Real Estate Law",
-    description:
-      "Legal assistance for property transactions, title disputes and real estate matters.",
-    path: "/practice-areas/property-real-estate-law",
-  },
-  {
-    id: "family-matrimonial",
-    icon: Users,
-    title: "Family & Matrimonial Law",
-    description:
-      "Guidance and representation in marriage, divorce, custody and related family matters.",
-    path: "/practice-areas/family-matrimonial-law",
-  },
-  {
-    id: "intellectual-property",
-    icon: Copyright,
-    title: "Intellectual Property Rights",
-    description:
-      "Protection and enforcement of trademarks, copyrights, patents and other IP rights.",
-    path: "/practice-areas/intellectual-property-rights",
-  },
-  {
-    id: "employment-labour",
-    icon: HardHat,
-    title: "Employment & Labour Law",
-    description:
-      "Advisory and dispute resolution for employers and employees on labour and industrial matters.",
-    path: "/practice-areas/employment-labour-law",
-  },
-  {
-    id: "other-legal-matters",
-    icon: Layers3,
-    title: "Other Legal Matters",
-    description:
-      "Legal solutions for regulatory, compliance and various other specialised matters.",
-    path: "/practice-areas/other-legal-matters",
-  },
-];
+// const practiceAreas = [
+//   {
+//     id: "corporate-commercial",
+//     icon: Building2,
+//     title: "Corporate & Commercial Law",
+//     description:
+//       "Legal support for businesses, contracts, compliance and corporate governance.",
+//     path: "/practice-areas/corporate-commercial-law",
+//   },
+//   {
+//     id: "civil-litigation",
+//     icon: Scale,
+//     title: "Civil Litigation",
+//     description:
+//       "Representation in a wide range of civil disputes and legal proceedings.",
+//     path: "/practice-areas/civil-litigation",
+//   },
+//   {
+//     id: "criminal-law",
+//     icon: User2Icon,
+//     title: "Criminal Law",
+//     description:
+//       "Defence, advisory and representation in criminal matters at all levels.",
+//     path: "/practice-areas/criminal-law",
+//   },
+//   {
+//     id: "property-real-estate",
+//     icon: House,
+//     title: "Property & Real Estate Law",
+//     description:
+//       "Legal assistance for property transactions, title disputes and real estate matters.",
+//     path: "/practice-areas/property-real-estate-law",
+//   },
+//   {
+//     id: "family-matrimonial",
+//     icon: Users,
+//     title: "Family & Matrimonial Law",
+//     description:
+//       "Guidance and representation in marriage, divorce, custody and related family matters.",
+//     path: "/practice-areas/family-matrimonial-law",
+//   },
+//   {
+//     id: "intellectual-property",
+//     icon: Copyright,
+//     title: "Intellectual Property Rights",
+//     description:
+//       "Protection and enforcement of trademarks, copyrights, patents and other IP rights.",
+//     path: "/practice-areas/intellectual-property-rights",
+//   },
+//   {
+//     id: "employment-labour",
+//     icon: HardHat,
+//     title: "Employment & Labour Law",
+//     description:
+//       "Advisory and dispute resolution for employers and employees on labour and industrial matters.",
+//     path: "/practice-areas/employment-labour-law",
+//   },
+//   {
+//     id: "other-legal-matters",
+//     icon: Layers3,
+//     title: "Other Legal Matters",
+//     description:
+//       "Legal solutions for regulatory, compliance and various other specialised matters.",
+//     path: "/practice-areas/other-legal-matters",
+//   },
+// ];
 
 const highlights = [
   {
@@ -184,68 +184,8 @@ const PracticeAreas = () => {
       </section>
 
       {/* PRACTICE AREA CARDS */}
-
-      <section className="hol-practice-section">
-
-        <div
-          className="hol-practice-section-heading"
-          data-reveal="up"
-        >
-          <Eyebrow>OUR PRACTICE AREAS</Eyebrow>
-
-          <h2>
-            Our <span>Practice Areas</span>
-          </h2>
-
-          <p>
-            Expert legal solutions across key practice areas,
-            delivered with experience, strategy and a
-            client first approach.
-          </p>
-        </div>
-
-        <div className="hol-practice-grid">
-
-          {practiceAreas.map((area, index) => {
-            const Icon = area.icon;
-
-            return (
-              <article
-                className="hol-practice-card"
-                key={area.id}
-                data-reveal="up"
-                style={{
-                  "--reveal-delay": `${(index % 4) * 90}ms`,
-                }}
-              >
-
-                <div className="hol-practice-card-icon">
-                  <Icon />
-                </div>
-
-                <div className="hol-practice-card-divider" />
-
-                <div className="hol-practice-card-content">
-                  <h3>{area.title}</h3>
-
-                  <p>{area.description}</p>
-                </div>
-
-                <Link
-                  to={area.path}
-                  className="hol-practice-card-arrow"
-                  aria-label={`Explore ${area.title}`}
-                >
-                  <ArrowRight />
-                </Link>
-
-              </article>
-            );
-          })}
-
-        </div>
-      </section>
-
+      
+     
       {/* WHY CHOOSE US */}
 
       <section className="hol-practice-highlights">

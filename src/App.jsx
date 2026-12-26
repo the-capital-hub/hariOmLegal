@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
@@ -15,11 +16,17 @@ import OurTeam from "./pages/Team/OurTeam";
 import DisclaimerModal from "./components/DisclaimerModal/DisclaimerModal";
 import WhatsAppFloat from "./components/WhatsAppFloat/WhatsAppFloat";
 
-
 import Achievements from "./pages/Achievements/Achievements";
 import BookConsultation from "./pages/BookConsultation/BookConsultation";
-import PracticeAreaDetails from "./components/PracticeAreas/PracticeAreaDetails";
 
+import FamilyLaw from "./pages/FamilyLaw/FamilyLaw";
+import CivilLitigation from "./pages/CivilLitigation/CivilLitigation";
+import CorporateLaw from "./pages/CorporateLaw/CorporateLaw";
+import CommercialLaw from "./pages/CommercialLaw/CommercialLaw";
+import CriminalLaw from "./pages/CriminalLaw/CriminalLaw";
+import PropertyLaw from "./pages/PropertyLaw/PropertyLaw";
+
+// Keep this import only if the older dynamic route is still required.
 
 function App() {
   return (
@@ -34,22 +41,45 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/our-practices" element={<PracticeAreas />} />
-          <Route
-  path="/practice-areas/:slug"
-  element={<PracticeAreaDetails />}
+
+          {/* Dedicated Practice Area Pages */}
+         <Route path="/services/family-law" element={<FamilyLaw />} />
+         <Route
+  path="/services/civil-litigation"
+  element={<CivilLitigation />}
 />
+<Route
+  path="/services/corporate-law"
+  element={<CorporateLaw />}
+/>
+<Route
+  path="/services/commercial-law"
+  element={<CommercialLaw />}
+/>
+<Route
+  path="/services/criminal-law"
+  element={<CriminalLaw />}
+/>
+<Route
+  path="/services/property-law"
+  element={<PropertyLaw />}
+/>
+          {/* Existing Dynamic Practice Area Route */}
           
 
           <Route path="/approach" element={<Approach />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/offices" element={<Offices />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/book-consultation" element={<BookConsultation />} />
+          <Route
+            path="/book-consultation"
+            element={<BookConsultation />}
+          />
           <Route path="/team" element={<OurTeam />} />
         </Routes>
       </main>
-      <WhatsAppFloat />
 
+      <WhatsAppFloat />
       <Footer />
       <DisclaimerModal />
     </BrowserRouter>

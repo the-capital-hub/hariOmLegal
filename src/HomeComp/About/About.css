@@ -1,24 +1,33 @@
 
 /* =========================================
    HARI OM LEGAL
-   PREMIUM ABOUT SECTION
+   HOME ABOUT SECTION
 ========================================= */
 
 .hol-about {
   --about-red: #c62828;
-  --about-black: #111111;
-  --about-text: #333333;
-  --about-muted: #666666;
-  --about-border: #e8e5e5;
-  --about-light: #f7f4f4;
+  --about-black: #171717;
+  --about-text: #292929;
+  --about-cream: #fcf9f6;
 
   position: relative;
-  isolation: isolate;
+  display: block;
   width: 100%;
-  padding: 38px 0;
-  background: #ffffff;
+  padding: 38px 0 !important;
   overflow: hidden;
-  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 10%,
+      rgba(198, 40, 40, 0.035),
+      transparent 34%
+    ),
+    linear-gradient(
+      110deg,
+      #fcf9f6 0%,
+      #ffffff 52%,
+      #fcf9f6 100%
+    );
 }
 
 .hol-about,
@@ -26,86 +35,138 @@
   box-sizing: border-box;
 }
 
-/* MAIN LAYOUT */
+/* BACKGROUND TEXTURE */
+
+.hol-about::before {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -45%;
+  width: 110%;
+  height: 70%;
+  border-top: 1px solid rgba(198, 40, 40, 0.045);
+  border-radius: 50%;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.hol-about::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -49%;
+  width: 110%;
+  height: 70%;
+  border-top: 1px solid rgba(198, 40, 40, 0.035);
+  border-radius: 50%;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+/* CONTAINER */
 
 .hol-about-container {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+
   width: 92%;
   max-width: 1500px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(32px, 4vw, 65px);
+
+  column-gap: 55px;
 }
 
 /* =========================================
-   LEFT IMAGE COMPOSITION
+   LEFT IMAGE
 ========================================= */
 
 .hol-about-visual {
   position: relative;
   width: 100%;
-  height: 590px;
+  height: 570px;
   min-width: 0;
 }
 
-/* MAIN OFFICE IMAGE */
+/* RED FRAME */
 
-.hol-about-office-image {
+.hol-about-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hol-about-frame::before {
+  content: "";
   position: absolute;
   top: 0;
-  right: 0;
-  width: 94%;
-  height: 91%;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #eeeeee;
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.10);
-  z-index: 1;
-}
-
-.hol-about-office-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: inherit;
-  transition: transform 0.7s ease;
-}
-
-.hol-about-office-image:hover img {
-  transform: scale(1.035);
-}
-
-/* JUSTICE IMAGE */
-
-.hol-about-justice-image {
-  position: absolute;
   left: 0;
-  bottom: 0;
-  z-index: 3;
-  width: 65%;
-  height: 39%;
-  overflow: hidden;
-  border: 7px solid #ffffff;
-  border-radius: 25px;
-  background: #eeeeee;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+
+  width: 39%;
+  height: 53%;
+
+  border-top: 25px solid var(--about-red);
+  border-left: 25px solid var(--about-red);
+  border-radius: 32px 0 0 0;
 }
 
-.hol-about-justice-image img {
+.hol-about-frame::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 30%;
+  height: 22%;
+
+  border-right: 25px solid var(--about-red);
+  border-bottom: 25px solid var(--about-red);
+  border-radius: 0 0 32px 0;
+}
+
+/* OFFICE IMAGE */
+
+.hol-about-image {
+  position: absolute;
+  top: 4%;
+  left: 5%;
+
+  z-index: 1;
+
+  width: 90%;
+  height: 91%;
+
+  overflow: hidden;
+
+  border: 8px solid #ffffff;
+  border-radius: 42px;
+
+  background: #e9e2db;
+
+  box-shadow:
+    0 18px 40px rgba(35, 25, 20, 0.12),
+    0 5px 12px rgba(35, 25, 20, 0.05);
+}
+
+.hol-about-image img {
   display: block;
-  width: 100%;
-  height: 100%;
+
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+
   object-fit: cover;
   object-position: center;
-  border-radius: 17px;
-  transition: transform 0.7s ease;
+
+  transition: transform 700ms ease;
 }
 
-.hol-about-justice-image:hover img {
-  transform: scale(1.05);
+.hol-about-image:hover img {
+  transform: scale(1.035);
 }
 
 /* =========================================
@@ -115,337 +176,274 @@
 .hol-about-content {
   position: relative;
   z-index: 2;
+
   width: 100%;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
 }
 
-/* ABOUT LABEL */
+/* LABEL */
 
 .hol-about-label {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-width: 185px;
-  min-height: 48px;
-  padding: 8px 20px;
-  border: 1.5px solid var(--about-red);
-  border-radius: 50px;
-  background: #ffffff;
-  color: var(--about-black);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  line-height: 1.3;
+  margin-bottom: 18px;
 }
 
-.hol-about-label svg {
-  flex-shrink: 0;
+.hol-about-label > * {
   color: var(--about-red);
 }
 
-/* MAIN HEADING */
+/* HEADING */
 
-.hol-about .hol-about-title {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 10px 0 0;
-  padding: 2px 0 7px;
-  overflow: visible;
+.hol-about-heading {
+  margin: 0 0 25px;
+
   color: var(--about-black);
+
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(44px, 4.2vw, 66px);
+  font-size: clamp(38px, 3.55vw, 54px);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -1.2px;
-  text-align: left;
-  white-space: normal;
+
+  line-height: 1.19;
+  letter-spacing: -0.8px;
 }
 
-.hol-about .hol-about-title span {
+.hol-about-heading span {
   color: var(--about-red);
-  font-style: italic;
-}
-
-.hol-about-title-underline {
-  flex-shrink: 0;
-  width: 105px;
-  height: 7px;
-  margin: 5px 0 16px;
-  border-radius: 10px;
-  background: var(--about-red);
 }
 
 /* DESCRIPTION */
 
-.hol-about .hol-about-description {
-  width: 100%;
-  max-width: 850px;
-  margin: 0;
-  padding: 0;
+.hol-about-description {
+  max-width: 760px;
+
+  margin: 0 0 36px;
+
   color: var(--about-text);
+
+  font-family: "DM Sans", sans-serif;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0.05px;
+
+  line-height: 1.8;
 }
 
 /* =========================================
-   VALUES ROW
+   HIGHLIGHTS
 ========================================= */
 
-.hol-about-values {
+.hol-about-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  margin: 23px 0 24px;
-  padding: 20px 0;
-  border-top: 1px solid var(--about-border);
-  border-bottom: 1px solid var(--about-border);
-}
 
-.hol-about-value {
-  position: relative;
-  display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  gap: 14px;
-  min-width: 0;
-  min-height: 95px;
-  padding: 0 15px;
+  width: 100%;
+
+  margin-bottom: 48px;
 }
 
-.hol-about-value:first-child {
-  padding-left: 0;
-}
-
-.hol-about-value:last-child {
-  padding-right: 0;
-}
-
-.hol-about-value:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 1px;
-  height: 78px;
-  background: #d5d1d1;
-  transform: translateY(-50%);
-}
-
-/* VALUE ICON */
-
-.hol-about-value-icon {
+.hol-about-highlight {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 62px;
-  width: 62px;
-  height: 62px;
-  border-radius: 15px;
-  background: #fff0f0;
-  color: var(--about-red);
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
 
-.hol-about-value:hover .hol-about-value-icon {
-  background: var(--about-red);
-  color: #ffffff;
-  transform: translateY(-3px);
-}
-
-.hol-about-value-icon svg {
-  width: 34px;
-  height: 34px;
-  stroke-width: 1.8;
-}
-
-/* VALUE TEXT */
-
-.hol-about-value-text {
-  flex: 1;
+  gap: 12px;
   min-width: 0;
+
+  padding: 7px 12px;
 }
 
-.hol-about-value-text h3 {
-  margin: 0 0 7px;
-  color: var(--about-black);
-  font-size: 15px;
-  font-weight: 750;
-  line-height: 1.35;
+.hol-about-highlight:not(:last-child) {
+  border-right: 1px solid #e5ded9;
 }
 
-.hol-about-value-text p {
-  margin: 0;
-  color: var(--about-text);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
-}
+/* ICON */
 
-/* =========================================
-   STATISTICS PANEL
-========================================= */
-
-.hol-about-statistics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.hol-about-highlight-icon {
+  display: flex;
   align-items: center;
-  width: 100%;
-  min-height: 145px;
-  padding: 18px 10px;
-  border-radius: 20px;
-  background: var(--about-light);
+  justify-content: center;
+
+  width: 46px;
+  min-width: 46px;
+  height: 52px;
+
+  color: var(--about-red);
 }
 
-.hol-about-stat {
+.hol-about-highlight-icon svg {
+  display: block;
+  width: 43px;
+  height: 43px;
+  stroke-width: 1.6;
+}
+
+/* HIGHLIGHT TEXT */
+
+.hol-about-highlight-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-width: 0;
-  min-height: 100px;
-  padding: 8px;
-  text-align: center;
 }
 
-.hol-about-stat:not(:last-child) {
-  border-right: 1px solid #cfcaca;
-}
-
-.hol-about-stat h3 {
-  margin: 0 0 5px;
-  color: var(--about-red);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(34px, 3.3vw, 53px);
-  font-weight: 700;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-
-.hol-about-stat p {
-  margin: 0;
+.hol-about-highlight-text span {
   color: var(--about-black);
+
+  font-family: "DM Sans", sans-serif;
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.4;
-}
 
-.hol-about-stat span {
-  display: block;
-  margin-top: 4px;
-  color: var(--about-muted);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.45;
 }
 
 /* =========================================
-   CTA BUTTON
+   BUTTONS
 ========================================= */
 
-.hol-about .hol-about-cta {
+.hol-about-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hol-about-primary-button,
+.hol-about-secondary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 17px;
+
   min-height: 58px;
-  width: fit-content;
-  margin-top: 24px;
-  padding: 0 25px;
-  border: 1px solid var(--about-red);
-  border-radius: 10px;
-  background: var(--about-red);
-  color: #ffffff;
-  font-size: 16px;
+  padding: 14px 25px;
+
+  border-radius: 6px;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
   font-weight: 700;
+
   text-decoration: none;
-  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.hol-about .hol-about-cta:hover {
-  transform: translateY(-3px);
-  background: var(--about-black);
-  border-color: var(--about-black);
+/* PRIMARY */
+
+.hol-about-primary-button {
+  min-width: 275px;
+
+  gap: 14px;
+
   color: #ffffff;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  background: var(--about-red);
+  border: 1px solid var(--about-red);
 }
 
-.hol-about-cta svg {
-  flex-shrink: 0;
-  width: 23px;
-  height: 23px;
-  transition: transform 0.3s ease;
+.hol-about-primary-button svg {
+  width: 20px;
+  height: 20px;
 }
 
-.hol-about-cta:hover svg {
-  transform: translateX(5px);
+.hol-about-primary-button:hover {
+  color: #ffffff;
+  background: #a91e1e;
+  border-color: #a91e1e;
+  transform: translateY(-3px);
+}
+
+/* SECONDARY */
+
+.hol-about-secondary-button {
+  min-width: 255px;
+
+  color: var(--about-black);
+  background: transparent;
+  border: 1.5px solid var(--about-black);
+}
+
+.hol-about-secondary-button:hover {
+  color: #ffffff;
+  background: var(--about-black);
+  transform: translateY(-3px);
+}
+
+/* WATERMARK */
+
+.hol-about-watermark {
+  position: absolute;
+  z-index: 0;
+
+  top: 2%;
+  right: -2%;
+
+  width: 260px;
+  height: 360px;
+
+  color: rgba(198, 40, 40, 0.045);
+
+  pointer-events: none;
+}
+
+.hol-about-watermark svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 0.65;
 }
 
 /* =========================================
-   LARGE LAPTOP
+   LAPTOP
 ========================================= */
 
-@media (max-width: 1250px) {
+@media (max-width: 1200px) {
   .hol-about-container {
     width: 94%;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 28px;
+    column-gap: 30px;
   }
 
   .hol-about-visual {
-    height: 510px;
+    height: 480px;
   }
 
-  .hol-about .hol-about-title {
-    font-size: 47px;
+  .hol-about-heading {
+    font-size: clamp(34px, 3.8vw, 45px);
   }
 
   .hol-about-description {
     font-size: 14px;
+    margin-bottom: 26px;
   }
 
-  .hol-about-value {
-    gap: 10px;
-    padding-left: 9px;
-    padding-right: 9px;
+  .hol-about-highlights {
+    margin-bottom: 32px;
   }
 
-  .hol-about-value-icon {
-    flex-basis: 49px;
-    width: 49px;
-    height: 49px;
+  .hol-about-highlight {
+    gap: 8px;
+    padding: 6px;
   }
 
-  .hol-about-value-icon svg {
-    width: 27px;
-    height: 27px;
+  .hol-about-highlight-icon {
+    width: 35px;
+    min-width: 35px;
   }
 
-  .hol-about-value-text h3 {
+  .hol-about-highlight-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hol-about-highlight-text span {
     font-size: 13px;
   }
 
-  .hol-about-value-text p {
-    font-size: 12px;
-  }
-
-  .hol-about-stat {
-    padding: 5px;
-  }
-
-  .hol-about-stat h3 {
-    font-size: 35px;
-  }
-
-  .hol-about-stat p {
-    font-size: 13px;
+  .hol-about-primary-button,
+  .hol-about-secondary-button {
+    min-width: 0;
+    padding: 13px 17px;
   }
 }
 
@@ -455,67 +453,37 @@
 
 @media (max-width: 900px) {
   .hol-about {
-    padding: 30px 0;
+    padding: 35px 0 !important;
   }
 
   .hol-about-container {
-    width: 90%;
-    max-width: 720px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    gap: 35px;
+
+    max-width: 720px;
   }
 
   .hol-about-visual {
     width: 100%;
-    max-width: 620px;
-    height: 460px;
+    height: 480px;
+    max-width: 650px;
     margin: 0 auto;
   }
 
-  .hol-about-office-image {
-    width: 93%;
-    height: 90%;
+  .hol-about-content {
+    width: 100%;
   }
 
-  .hol-about-justice-image {
-    width: 60%;
-    height: 40%;
-  }
-
-  .hol-about .hol-about-title {
-    font-size: 49px;
+  .hol-about-heading {
+    font-size: 44px;
   }
 
   .hol-about-description {
     max-width: 100%;
-    font-size: 15px;
   }
 
-  .hol-about-value {
-    min-height: 95px;
-  }
-
-  .hol-about-value-icon {
-    flex-basis: 54px;
-    width: 54px;
-    height: 54px;
-  }
-
-  .hol-about-value-icon svg {
-    width: 29px;
-    height: 29px;
-  }
-
-  .hol-about-value-text h3 {
-    font-size: 14px;
-  }
-
-  .hol-about-statistics {
-    min-height: 130px;
-  }
-
-  .hol-about-stat h3 {
-    font-size: 37px;
+  .hol-about-highlight {
+    justify-content: flex-start;
   }
 }
 
@@ -525,190 +493,112 @@
 
 @media (max-width: 600px) {
   .hol-about {
-    padding: 25px 0;
+    padding: 25px 0 !important;
   }
 
   .hol-about-container {
     width: 90%;
-    gap: 25px;
+    gap: 28px;
   }
 
   .hol-about-visual {
-    height: 350px;
+    height: 330px;
   }
 
-  .hol-about-office-image {
-    top: 0;
-    right: 0;
-    width: 94%;
-    height: 89%;
-    border-radius: 15px;
-  }
+  .hol-about-image {
+    top: 5%;
+    left: 4%;
 
-  .hol-about-justice-image {
-    width: 63%;
-    height: 39%;
+    width: 92%;
+    height: 88%;
+
     border-width: 5px;
-    border-radius: 17px;
+    border-radius: 25px;
   }
 
-  .hol-about-justice-image img {
-    border-radius: 11px;
+  .hol-about-frame::before {
+    border-width: 16px;
+    border-radius: 22px 0 0 0;
+  }
+
+  .hol-about-frame::after {
+    border-width: 16px;
+    border-radius: 0 0 22px 0;
   }
 
   .hol-about-label {
-    min-width: 155px;
-    min-height: 42px;
-    gap: 9px;
-    padding: 7px 14px;
-    font-size: 12px;
+    margin-bottom: 14px;
   }
 
-  .hol-about-label svg {
-    width: 19px;
-    height: 19px;
+  .hol-about-heading {
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.2;
+    margin-bottom: 17px;
   }
 
-  .hol-about .hol-about-title {
-    margin-top: 10px;
-    padding: 3px 0 6px;
-    font-size: 39px;
-    line-height: 1.25;
-  }
-
-  .hol-about-title-underline {
-    width: 65px;
-    height: 5px;
-    margin: 5px 0 13px;
-  }
-
-  .hol-about .hol-about-description {
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  /* VALUES STACK */
-
-  .hol-about-values {
-    grid-template-columns: minmax(0, 1fr);
-    margin: 20px 0;
-    padding: 5px 0;
-  }
-
-  .hol-about-value {
-    min-height: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    padding: 13px 0;
-  }
-
-  .hol-about-value:first-child,
-  .hol-about-value:last-child {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .hol-about-value:not(:last-child) {
-    border-bottom: 1px solid var(--about-border);
-  }
-
-  .hol-about-value:not(:last-child)::after {
+  .hol-about-heading br {
     display: none;
   }
 
-  .hol-about-value-icon {
-    flex-basis: 49px;
-    width: 49px;
-    height: 49px;
+  .hol-about-description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
   }
 
-  .hol-about-value-icon svg {
-    width: 26px;
-    height: 26px;
+  .hol-about-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 27px;
   }
 
-  .hol-about-value-text h3 {
-    margin-bottom: 4px;
+  .hol-about-highlight {
+    justify-content: flex-start;
+
+    padding: 9px 0;
+
+    border-right: 0 !important;
+    border-bottom: 1px solid #e5ded9;
+  }
+
+  .hol-about-highlight:last-child {
+    border-bottom: 0;
+  }
+
+  .hol-about-highlight-icon {
+    width: 43px;
+    min-width: 43px;
+  }
+
+  .hol-about-highlight-icon svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .hol-about-highlight-text span {
     font-size: 14px;
   }
 
-  .hol-about-value-text p {
-    font-size: 12px;
+  .hol-about-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
-  /* STATISTICS */
-
-  .hol-about-statistics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: 160px;
-    padding: 12px 5px;
-    row-gap: 10px;
-    border-radius: 13px;
+  .hol-about-primary-button,
+  .hol-about-secondary-button {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 16px;
+    font-size: 14px;
   }
 
-  .hol-about-stat {
-    min-height: 65px;
-    padding: 5px;
-  }
-
-  .hol-about-stat:nth-child(2) {
-    border-right: none;
-  }
-
-  .hol-about-stat h3 {
-    font-size: 32px;
-  }
-
-  .hol-about-stat p {
-    font-size: 12px;
-  }
-
-  .hol-about-stat span {
-    font-size: 12px;
-  }
-
-  /* CTA */
-
-  .hol-about .hol-about-cta {
-    min-height: 47px;
-    margin-top: 19px;
-    padding: 0 16px;
-    gap: 11px;
-    font-size: 13px;
-  }
-
-  .hol-about-cta svg {
-    width: 19px;
-    height: 19px;
+  .hol-about-watermark {
+    display: none;
   }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .hol-about-visual {
-    height: 300px;
-  }
-
-  .hol-about .hol-about-title {
-    font-size: 35px;
-  }
-
-  .hol-about-justice-image {
-    width: 66%;
-  }
-
-  .hol-about-stat h3 {
-    font-size: 29px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   .hol-about *,
@@ -716,64 +606,5 @@
   .hol-about *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-/* ABOUT SECTION RESPONSIVE FIX */
-
-@media (max-width: 1024px) {
-  .hol-about {
-    padding: 35px 20px;
-    overflow: hidden;
-  }
-
-  .hol-about-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .hol-about-visual {
-    width: 100%;
-    height: 470px;
-    position: relative;
-  }
-
-  .hol-about-office-image {
-    width: 90%;
-    height: 65%;
-    top: 0;
-    left: 5%;
-  }
-
-  .hol-about-justice-image {
-    width: 65%;
-    height: 42%;
-    right: 0;
-    bottom: 0;
-  }
-
-  .hol-about-content {
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .hol-about-visual {
-    height: 350px;
-  }
-
-  .hol-about-office-image {
-    width: 94%;
-    height: 62%;
-    left: 3%;
-  }
-
-  .hol-about-justice-image {
-    width: 70%;
-    height: 43%;
-    right: 0;
   }
 }

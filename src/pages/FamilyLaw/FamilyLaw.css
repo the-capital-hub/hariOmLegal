@@ -1,0 +1,658 @@
+
+.hol-family-page {
+  width: 100%;
+  overflow: hidden;
+  background: #fcf9f6;
+  color: #171717;
+  font-family: "DM Sans", sans-serif;
+}
+
+.hol-family-page * {
+  box-sizing: border-box;
+}
+
+.hol-family-breadcrumb {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 13px 4.4%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 12px;
+}
+
+.hol-family-breadcrumb a {
+  color: #171717;
+  text-decoration: none;
+}
+
+.hol-family-breadcrumb span:last-child {
+  color: #b5121b;
+  font-weight: 600;
+}
+
+/* Scroll animation */
+
+.hol-family-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.hol-family-reveal.hol-family-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero */
+
+.hol-family-hero {
+  position: relative;
+  max-width: 1440px;
+  min-height: 365px;
+  margin: 0 auto;
+  padding: 20px 4.4% 65px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.hol-family-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hol-family-hero-content h1 {
+  margin: 12px 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(48px, 6vw, 66px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.hol-family-hero-content h1 span {
+  color: #b5121b;
+}
+
+.hol-family-hero-content > p {
+  max-width: 500px;
+  margin: 0 0 20px;
+  color: #393939;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.hol-family-primary-btn {
+  min-height: 46px;
+  padding: 0 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #b5121b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+.hol-family-primary-btn:hover {
+  background: #171717;
+}
+
+.hol-family-hero-image {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+}
+
+.hol-family-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.hol-family-hero-curve {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  pointer-events: none;
+}
+
+.hol-family-hero-curve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hol-family-hero-curve path {
+  fill: #b5121b;
+}
+
+/* Highlights */
+
+.hol-family-highlights {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+}
+
+.hol-family-highlight {
+  min-height: 65px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #b5121b;
+  border-right: 1px solid #d9d1cb;
+}
+
+.hol-family-highlight:last-child {
+  border-right: 0;
+}
+
+.hol-family-highlight h3,
+.hol-family-highlight p {
+  margin: 0;
+  color: #171717;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hol-family-highlight h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+/* About */
+
+.hol-family-about {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 25px 4.5%;
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  align-items: center;
+  gap: 65px;
+  background: #fff;
+}
+
+.hol-family-about-image {
+  position: relative;
+  height: 245px;
+  margin: 12px 12px;
+}
+
+.hol-family-about-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.hol-family-image-corner {
+  position: absolute;
+  z-index: 0;
+  width: 115px;
+  height: 85px;
+  border-color: #b5121b;
+  border-style: solid;
+}
+
+.hol-family-corner-one {
+  top: -14px;
+  left: -14px;
+  border-width: 12px 0 0 12px;
+}
+
+.hol-family-corner-two {
+  right: -14px;
+  bottom: -14px;
+  border-width: 0 12px 12px 0;
+}
+
+.hol-family-about-content h2 {
+  margin: 12px 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(29px, 3.3vw, 39px);
+  font-weight: 700;
+  line-height: 1.17;
+}
+
+.hol-family-about-content h2 span {
+  color: #b5121b;
+}
+
+.hol-family-about-content > p {
+  margin: 0 0 16px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.hol-family-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b5121b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hol-family-text-link:hover {
+  color: #171717;
+}
+
+/* Services */
+
+.hol-family-services {
+  padding: 25px 4.2%;
+  background: #fcf9f6;
+}
+
+.hol-family-section-heading {
+  margin: 0 auto 17px;
+  text-align: center;
+}
+
+.hol-family-section-heading h2 {
+  margin: 7px 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(31px, 3.8vw, 43px);
+  line-height: 1.15;
+}
+
+.hol-family-section-heading h2 span {
+  color: #b5121b;
+}
+
+.hol-family-section-heading > p {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hol-family-service-grid {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 18px;
+}
+
+.hol-family-service-card {
+  min-height: 115px;
+  padding: 13px 14px;
+  display: grid;
+  grid-template-columns: 63px 1fr;
+  align-items: start;
+  gap: 14px;
+  border: 1px solid #e6d7c8;
+  background: transparent;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hol-family-service-card:hover {
+  border-color: #b5121b;
+  background: #fff;
+  transform: translateY(-4px);
+}
+
+.hol-family-service-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #f8e9e2;
+  color: #b5121b;
+}
+
+.hol-family-service-content > span {
+  display: block;
+  margin-bottom: 3px;
+  color: #b5121b;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hol-family-service-content h3 {
+  margin: 0 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.hol-family-service-content p {
+  margin: 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.hol-family-card-line {
+  width: 48px;
+  height: 2px;
+  margin-top: 9px;
+  background: #b5121b;
+  transition: width 0.3s ease;
+}
+
+.hol-family-service-card:hover .hol-family-card-line {
+  width: 80px;
+}
+
+/* Why Hari Om Legal */
+
+.hol-family-why {
+  position: relative;
+  max-width: 1440px;
+  min-height: 225px;
+  margin: 0 auto;
+  padding: 25px 4.4%;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr 150px;
+  align-items: center;
+  gap: 25px;
+  background: #fff;
+}
+
+.hol-family-why-content {
+  padding-right: 24px;
+  border-right: 1px solid #cfc6c0;
+}
+
+.hol-family-why-content h2 {
+  margin: 10px 0 7px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(29px, 3.2vw, 37px);
+  line-height: 1.18;
+}
+
+.hol-family-why-content h2 span {
+  color: #b5121b;
+}
+
+.hol-family-why-content > p {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.hol-family-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hol-family-benefit {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.hol-family-benefit > span {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #b5121b;
+  color: #fff;
+}
+
+.hol-family-benefit p {
+  margin: 0;
+  color: #292929;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hol-family-justice-image {
+  height: 185px;
+  overflow: hidden;
+}
+
+.hol-family-justice-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0;
+}
+
+/* Consultation CTA */
+
+.hol-family-cta {
+  max-width: 1440px;
+  min-height: 105px;
+  margin: 0 auto;
+  padding: 18px 5.5%;
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 25px;
+  background: #a90812;
+  color: #fff;
+}
+
+.hol-family-cta-icon {
+  min-height: 65px;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.hol-family-cta h2 {
+  margin: 0 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(22px, 2.6vw, 31px);
+  line-height: 1.2;
+}
+
+.hol-family-cta p {
+  max-width: 590px;
+  margin: 0;
+  color: #f8e8e8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hol-family-cta-btn {
+  min-height: 45px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff8ef;
+  color: #a90812;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hol-family-cta-btn:hover {
+  background: #171717;
+  color: #fff;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .hol-family-hero {
+    gap: 22px;
+  }
+
+  .hol-family-about {
+    gap: 35px;
+  }
+
+  .hol-family-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hol-family-why {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hol-family-justice-image {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .hol-family-breadcrumb {
+    padding: 12px 18px;
+  }
+
+  .hol-family-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 18px 65px;
+  }
+
+  .hol-family-hero-content h1 {
+    font-size: 48px;
+  }
+
+  .hol-family-hero-image {
+    height: 245px;
+  }
+
+  .hol-family-hero-curve {
+    height: 45px;
+  }
+
+  .hol-family-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 8px;
+  }
+
+  .hol-family-highlight {
+    justify-content: flex-start;
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #e5ded8;
+  }
+
+  .hol-family-highlight:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .hol-family-highlight svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hol-family-highlight h3,
+  .hol-family-highlight p {
+    font-size: 12px;
+  }
+
+  .hol-family-about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 25px 20px;
+  }
+
+  .hol-family-about-image {
+    height: 230px;
+    margin: 10px;
+  }
+
+  .hol-family-about-content h2 {
+    font-size: 32px;
+  }
+
+  .hol-family-services {
+    padding: 25px 18px;
+  }
+
+  .hol-family-section-heading h2 {
+    font-size: 34px;
+  }
+
+  .hol-family-service-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hol-family-service-card {
+    min-height: 115px;
+  }
+
+  .hol-family-why {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px 20px;
+  }
+
+  .hol-family-why-content {
+    padding: 0 0 18px;
+    border-right: 0;
+    border-bottom: 1px solid #cfc6c0;
+  }
+
+  .hol-family-cta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 20px;
+  }
+
+  .hol-family-cta-icon {
+    display: none;
+  }
+
+  .hol-family-cta h2 {
+    font-size: 26px;
+  }
+
+  .hol-family-cta-btn {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-family-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hol-family-page *,
+  .hol-family-page *::before,
+  .hol-family-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

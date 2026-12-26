@@ -1,155 +1,161 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 import {
-  Users,
   Scale,
-  Building2,
-  Handshake,
+  Landmark,
   Gavel,
-  ShieldCheck,
+  BriefcaseBusiness,
+  House,
+  UsersRound,
+  Lightbulb,
   ArrowRight,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
 import "./PracticeAreas.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
 const practiceAreas = [
   {
-    id: 1,
-    title: "Family Law",
+    title: "Civil Litigation & Dispute Resolution",
     description:
-      "Legal guidance on marriage, divorce, child custody and family matters.",
-    image: "/images/family-law.jpg",
-    icon: Users,
-    link: "/services/family-law",
-  },
-  {
-    id: 2,
-    title: "Civil Litigation",
-    description:
-      "Representation in civil disputes, recovery, property and contractual matters.",
+      "Legal assistance for civil disputes, property matters and litigation.",
     image: "/images/civil-litigation.jpg",
-    icon: Scale,
-    link: "/services/civil-litigation",
+    icon: Landmark,
+    slug: "/services/civil-litigation",
   },
   {
-    id: 3,
-    title: "Corporate Law",
+    title: "Criminal Law & Defence",
     description:
-      "End to end legal support for businesses, compliance, governance and transactions.",
-    image: "/images/corporate-law.jpg",
-    icon: Building2,
-    link: "/services/corporate-law",
-  },
-  {
-    id: 4,
-    title: "Commercial Law",
-    description:
-      "Legal solutions for commercial contracts, trade, agreements and business disputes.",
-    image: "/images/commercial-law.jpg",
-    icon: Handshake,
-    link: "/services/commercial-law",
-  },
-  {
-    id: 5,
-    title: "Criminal Law",
-    description:
-      "Defence, advisory and representation in criminal cases at all levels.",
+      "Legal defence, bail applications and criminal proceedings.",
     image: "/images/criminal-law.jpg",
     icon: Gavel,
-    link: "/services/criminal-law",
+    slug: "/services/criminal-law",
   },
   {
-    id: 6,
-    title: "Intellectual Property Rights",
+    title: "Commercial Law & Contract Management",
     description:
-      "Protection and enforcement of trademarks, copyrights, patents and other IP rights.",
-    image: "/images/intellectual-property.jpg",
-    icon: ShieldCheck,
-    link: "/services/intellectual-property",
+      "Commercial agreements, contract drafting and dispute resolution.",
+    image: "/images/commercial-law.jpg",
+    icon: BriefcaseBusiness,
+    slug: "/services/commercial-law",
+  },
+  {
+    title: "Property Law & Real Estate",
+    description:
+      "Property transactions, title verification and real estate disputes.",
+    image: "/images/real-estate-property.jpg",
+    icon: House,
+    slug: "/services/property-law",
+  },
+  {
+    title: "Family Law",
+    description:
+      "Legal assistance in matrimonial, divorce and family related matters.",
+    image: "/images/family-law.jpg",
+    icon: UsersRound,
+    slug: "/services/family-law",
+  },
+  {
+    title: "Corporate Law & Advisory",
+    description:
+      "Corporate legal guidance, business advisory and compliance matters.",
+    image: "/images/corporate-law.jpg",
+    icon: Lightbulb,
+    slug: "/services/corporate-law",
   },
 ];
 
 const PracticeAreas = () => {
   return (
     <section className="hol-practice-section">
+
+      {/* Decorative Background */}
+      <div className="hol-practice-decor hol-practice-decor-left">
+        <Landmark />
+      </div>
+
+      <div className="hol-practice-decor hol-practice-decor-right">
+        <Scale />
+      </div>
+
       <div className="hol-practice-container">
 
-        {/* HEADER */}
+        {/* Section Heading */}
+        <div className="hol-practice-heading">
+          <Eyebrow>OUR LEGAL EXPERTISE</Eyebrow>
 
-        <div className="hol-practice-header">
-
-          <Eyebrow text="OUR LEGAL EXPERTISE" />
-
-          <h2 className="hol-practice-title">
-            Our <span>Practice Areas</span>
+          <h2>
+            Our Practice <span>Areas</span>
           </h2>
 
-          <div className="hol-practice-underline"></div>
+          <div className="hol-practice-heading-underline"></div>
 
-          <p className="hol-practice-subtitle">
-            A comprehensive range of legal services tailored to meet
-            the diverse needs of our clients.
+          <p>
+            Comprehensive legal services across a wide range of practice
+            areas, delivering practical and thoughtful legal guidance
+            for individuals and businesses.
           </p>
-
         </div>
 
-        {/* PRACTICE CARDS */}
-
+        {/* Practice Area Cards */}
         <div className="hol-practice-grid">
-
-          {practiceAreas.map((practice) => {
-            const Icon = practice.icon;
+          {practiceAreas.map((item, index) => {
+            const Icon = item.icon;
 
             return (
-              <article
+              <Link
+                to={item.slug}
                 className="hol-practice-card"
-                key={practice.id}
+                key={item.slug}
+                style={{ "--card-index": index }}
               >
-                <Link
-                  to={practice.link}
-                  className="hol-practice-card-link"
-                  aria-label={`Explore ${practice.title}`}
-                >
+                <div className="hol-practice-image">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                  />
 
-                  {/* IMAGE */}
+                  <span className="hol-practice-image-corner"></span>
+                </div>
 
-                  <div className="hol-practice-image">
-                    <img
-                      src={practice.image}
-                      alt={practice.title}
-                      loading="lazy"
-                    />
+                <div className="hol-practice-info">
+                  <div className="hol-practice-icon">
+                    <Icon size={35} strokeWidth={1.65} />
                   </div>
 
-                  {/* CONTENT */}
+                  <span className="hol-practice-divider"></span>
 
-                  <div className="hol-practice-info">
-
-                    <div className="hol-practice-icon">
-                      <Icon />
-                    </div>
-
-                    <div className="hol-practice-divider"></div>
-
-                    <div className="hol-practice-text">
-                      <h3>{practice.title}</h3>
-                      <p>{practice.description}</p>
-                    </div>
-
-                    <div className="hol-practice-arrow">
-                      <ArrowRight />
-                    </div>
-
+                  <div className="hol-practice-content">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
                   </div>
 
-                </Link>
-              </article>
+                  <span className="hol-practice-arrow">
+                    <ArrowRight size={19} strokeWidth={2} />
+                  </span>
+                </div>
+              </Link>
             );
           })}
-
         </div>
+
+        {/* View All Button */}
+        <div className="hol-practice-footer">
+          <span className="hol-practice-footer-line"></span>
+
+          <Link
+            to="/practice-areas"
+            className="hol-practice-view-all"
+          >
+            <span>View All Practice Areas</span>
+            <ArrowRight size={22} />
+          </Link>
+
+          <span className="hol-practice-footer-line"></span>
+        </div>
+
       </div>
     </section>
   );
