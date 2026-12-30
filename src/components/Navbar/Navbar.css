@@ -1,13 +1,19 @@
 
-/* ================================
+/* =========================================
+   HARI OM LEGAL
+   PREMIUM RESPONSIVE NAVBAR
+========================================= */
+
+
+/* =========================================
    HEADER
-================================ */
+========================================= */
 
 .hol-header {
-  width: 100%;
   position: sticky;
   top: 0;
   z-index: 1000;
+  width: 100%;
   background: #ffffff;
   animation: holHeaderIn 0.7s ease both;
 }
@@ -17,12 +23,13 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 25px;
+  box-sizing: border-box;
 }
 
 
-/* ================================
-   TOPBAR
-================================ */
+/* =========================================
+   TOP CONTACT BAR
+========================================= */
 
 .hol-topbar {
   background: #111111;
@@ -72,8 +79,8 @@
 }
 
 .hol-office-text {
-  font-size: 12px;
   color: #dddddd;
+  font-size: 12px;
 }
 
 .hol-social-links {
@@ -84,9 +91,9 @@
 
 .hol-social-links a {
   color: #ffffff;
-  text-decoration: none;
   font-size: 15px;
   font-weight: 700;
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
@@ -95,9 +102,9 @@
 }
 
 
-/* ================================
+/* =========================================
    MAIN NAVBAR
-================================ */
+========================================= */
 
 .hol-navbar {
   position: relative;
@@ -115,9 +122,9 @@
 }
 
 
-/* ================================
+/* =========================================
    BRAND LOGO
-================================ */
+========================================= */
 
 .hol-brand {
   display: flex;
@@ -140,9 +147,9 @@
 }
 
 
-/* ================================
-   NAVIGATION
-================================ */
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
 
 .hol-navigation {
   display: flex;
@@ -186,9 +193,9 @@
 }
 
 
-/* ================================
+/* =========================================
    PRACTICE MENU
-================================ */
+========================================= */
 
 .hol-practice {
   position: relative;
@@ -263,9 +270,9 @@
 }
 
 
-/* ================================
-   MEGA MENU
-================================ */
+/* =========================================
+   DESKTOP MEGA MENU
+========================================= */
 
 .hol-mega-menu {
   position: absolute;
@@ -281,6 +288,7 @@
     opacity 0.3s ease,
     visibility 0.3s ease,
     transform 0.3s ease;
+  z-index: 1005;
 }
 
 .hol-practice:hover .hol-mega-menu,
@@ -303,9 +311,9 @@
 }
 
 
-/* ================================
+/* =========================================
    MEGA MENU INTRO
-================================ */
+========================================= */
 
 .hol-mega-intro {
   padding: 24px;
@@ -325,6 +333,7 @@
 
 .hol-mega-intro h3 {
   margin: 20px 0 12px;
+  color: #ffffff;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 25px;
   line-height: 1.35;
@@ -362,9 +371,9 @@
 }
 
 
-/* ================================
+/* =========================================
    PRACTICE GRID
-================================ */
+========================================= */
 
 .hol-mega-grid {
   display: grid;
@@ -406,6 +415,7 @@
 
 .hol-mega-item-content {
   flex: 1;
+  min-width: 0;
 }
 
 .hol-mega-item h4 {
@@ -429,6 +439,7 @@
 }
 
 .hol-mega-item-arrow {
+  flex-shrink: 0;
   color: #c62828;
   font-size: 15px;
   opacity: 0;
@@ -442,9 +453,9 @@
 }
 
 
-/* ================================
+/* =========================================
    MEGA MENU FOOTER
-================================ */
+========================================= */
 
 .hol-mega-footer {
   min-height: 52px;
@@ -473,9 +484,9 @@
 }
 
 
-/* ================================
+/* =========================================
    CONSULTATION BUTTON
-================================ */
+========================================= */
 
 .hol-consult-button {
   min-height: 47px;
@@ -516,9 +527,9 @@
 }
 
 
-/* ================================
+/* =========================================
    HEADER ANIMATION
-================================ */
+========================================= */
 
 @keyframes holHeaderIn {
   from {
@@ -533,12 +544,11 @@
 }
 
 
-/* ================================
-   TABLET
-================================ */
+/* =========================================
+   TABLET DESKTOP
+========================================= */
 
 @media (max-width: 1200px) and (min-width: 1001px) {
-
   .hol-navbar-inner {
     gap: 14px;
   }
@@ -559,16 +569,14 @@
   .hol-consult-button {
     padding: 12px;
   }
-
 }
 
 
-/* ================================
+/* =========================================
    MOBILE NAVIGATION
-================================ */
+========================================= */
 
 @media (max-width: 1000px) {
-
   .hol-container {
     padding: 0 18px;
   }
@@ -604,6 +612,7 @@
     width: 43px;
     height: 43px;
     display: flex;
+    flex-shrink: 0;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -640,21 +649,29 @@
     position: absolute;
     top: 100%;
     left: 0;
+    right: 0;
     width: 100%;
-    max-height: calc(100vh - 125px);
-    overflow-y: auto;
+    max-height: calc(100dvh - 115px);
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 10px 18px 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #ffffff;
     box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-10px);
-    transition: 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0.3s ease;
+    box-sizing: border-box;
+    z-index: 1002;
   }
 
   .hol-navigation.is-open {
@@ -665,6 +682,7 @@
   }
 
   .hol-navigation > .hol-nav-link {
+    flex-shrink: 0;
     width: 100%;
     padding: 14px 5px;
     font-size: 14px;
@@ -678,7 +696,9 @@
   /* MOBILE PRACTICE MENU */
 
   .hol-practice {
+    position: relative;
     width: 100%;
+    flex-shrink: 0;
   }
 
   .hol-practice-trigger {
@@ -687,9 +707,11 @@
 
   .hol-practice-button {
     width: 100%;
+    min-height: 48px;
     justify-content: space-between;
     padding: 14px 5px;
     font-size: 14px;
+    text-align: left;
     border-bottom: 1px solid #eeeeee;
   }
 
@@ -708,31 +730,43 @@
     position: static;
     left: auto;
     width: 100%;
-    padding: 10px 0;
+    max-width: 100%;
+    display: none;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 0;
+    margin: 0;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: none;
-    display: none;
+    box-shadow: none;
+    box-sizing: border-box;
   }
 
   .hol-practice.is-expanded .hol-mega-menu {
     display: block;
   }
 
+  /* DESKTOP HOVER DISABLED ON MOBILE */
+
   .hol-practice:hover .hol-mega-menu,
   .hol-practice:focus-within .hol-mega-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    transform: none;
   }
 
   .hol-mega-content {
+    display: flex;
+    flex-direction: column;
     grid-template-columns: 1fr;
+    width: 100%;
+    border-radius: 0;
+    box-sizing: border-box;
   }
 
   .hol-mega-intro {
-    padding: 18px;
+    width: 100%;
+    padding: 16px;
   }
 
   .hol-mega-intro h3 {
@@ -745,12 +779,28 @@
   }
 
   .hol-mega-grid {
+    display: grid;
     grid-template-columns: 1fr;
-    padding: 10px;
+    width: 100%;
+    padding: 8px;
+    gap: 5px;
+    box-sizing: border-box;
   }
 
   .hol-mega-item {
+    width: 100%;
+    min-width: 0;
     min-height: 75px;
+    box-sizing: border-box;
+  }
+
+  .hol-mega-item-content {
+    min-width: 0;
+  }
+
+  .hol-mega-item h4,
+  .hol-mega-item p {
+    overflow-wrap: anywhere;
   }
 
   .hol-mega-item-arrow {
@@ -761,11 +811,17 @@
   .hol-mega-footer {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hol-mega-footer a {
+    overflow-wrap: anywhere;
   }
 
   /* MOBILE CONSULTATION */
 
   .hol-mobile-consult {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -778,16 +834,25 @@
     font-size: 13px;
     font-weight: 700;
   }
-
 }
 
 
-/* ================================
+/* =========================================
+   TABLET MOBILE PRACTICE GRID
+========================================= */
+
+@media (min-width: 600px) and (max-width: 1000px) {
+  .hol-mega-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
    SMALL MOBILE
-================================ */
+========================================= */
 
 @media (max-width: 480px) {
-
   .hol-container {
     padding: 0 14px;
   }
@@ -819,151 +884,6 @@
     height: 40px;
   }
 
-}
-
-
-/* ================================
-   ACCESSIBILITY
-================================ */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .hol-header,
-  .hol-header *,
-  .hol-header *::before,
-  .hol-header *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-}
-
-/* =========================================
-   HARI OM LEGAL
-   MOBILE PRACTICE DROPDOWN FIX
-========================================= */
-
-@media (max-width: 1000px) {
-
-  .hol-navigation {
-    box-sizing: border-box;
-    max-height: calc(100dvh - 100px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .hol-practice {
-    width: 100%;
-    position: relative;
-  }
-
-  .hol-practice-button {
-    width: 100%;
-    min-height: 48px;
-    justify-content: space-between;
-    text-align: left;
-  }
-
-  /* Hide dropdown by default */
-
-  .hol-mega-menu {
-    display: none !important;
-    position: static !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 10px 0 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  /* Show only when clicked */
-
-  .hol-practice.is-expanded .hol-mega-menu {
-    display: block !important;
-  }
-
-  /* Disable desktop hover opening */
-
-  .hol-practice:hover .hol-mega-menu,
-  .hol-practice:focus-within .hol-mega-menu {
-    display: none;
-  }
-
-  .hol-practice.is-expanded:hover .hol-mega-menu,
-  .hol-practice.is-expanded:focus-within .hol-mega-menu {
-    display: block !important;
-  }
-
-  .hol-mega-content {
-    display: flex;
-    flex-direction: column;
-    grid-template-columns: 1fr;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .hol-mega-intro {
-    width: 100%;
-    padding: 16px;
-  }
-
-  .hol-mega-intro h3 {
-    font-size: 22px;
-    margin: 12px 0 8px;
-  }
-
-  .hol-mega-grid {
-    width: 100%;
-    grid-template-columns: 1fr;
-    padding: 8px;
-    gap: 5px;
-  }
-
-  .hol-mega-item {
-    width: 100%;
-    min-width: 0;
-    min-height: 75px;
-    box-sizing: border-box;
-  }
-
-  .hol-mega-item-content {
-    min-width: 0;
-  }
-
-  .hol-mega-item h4,
-  .hol-mega-item p {
-    overflow-wrap: anywhere;
-  }
-
-  .hol-mega-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .hol-mega-footer a {
-    overflow-wrap: anywhere;
-  }
-}
-
-/* TABLET */
-
-@media (min-width: 600px) and (max-width: 1000px) {
-
-  .hol-mega-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-
   .hol-mega-intro {
     padding: 14px;
   }
@@ -980,187 +900,31 @@
   .hol-mega-item p {
     font-size: 12px;
   }
-
-}
-/* MOBILE NAVIGATION PANEL */
-
-.hol-navigation {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-
-  width: 100%;
-  max-height: calc(100dvh - 115px);
-
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-
-  padding: 10px 18px 20px;
-
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-
-  background: #ffffff;
-  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-10px);
-
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  box-sizing: border-box;
 }
 
-.hol-navigation.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.hol-nav-link:focus-visible,
+.hol-practice-button:focus-visible,
+.hol-mega-item:focus-visible,
+.hol-mega-view-all:focus-visible,
+.hol-mega-footer a:focus-visible,
+.hol-menu-toggle:focus-visible,
+.hol-consult-button:focus-visible,
+.hol-mobile-consult:focus-visible {
+  outline: 2px solid #c62828;
+  outline-offset: 4px;
 }
 
-.hol-navigation > .hol-nav-link {
-  flex-shrink: 0;
-  width: 100%;
-  padding: 14px 5px;
-  font-size: 14px;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.hol-navigation .hol-nav-link::after {
-  display: none;
-}
-
-/* PRACTICE AREA */
-
-.hol-practice {
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.hol-practice-trigger {
-  width: 100%;
-  justify-content: space-between;
-}
-
-.hol-practice-button {
-  width: 100%;
-  justify-content: space-between;
-  padding: 14px 5px;
-  font-size: 14px;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.hol-practice-button::after {
-  display: none;
-}
-
-/* PRACTICE DROPDOWN */
-
-.hol-mega-menu {
-  position: static;
-  left: auto;
-  width: 100%;
-  max-width: 100%;
-
-  display: none;
-
-  max-height: 42vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-
-  padding: 8px 0;
-  margin: 0;
-
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-
-  box-sizing: border-box;
-}
-
-.hol-practice.is-expanded .hol-mega-menu {
-  display: block;
-}
-
-/* Disable desktop hover dropdown on mobile */
-
-.hol-practice:hover .hol-mega-menu {
-  transform: none;
-}
-
-/* PRACTICE CONTENT */
-
-.hol-mega-content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-radius: 0;
-  box-sizing: border-box;
-}
-
-.hol-mega-intro {
-  padding: 16px;
-}
-
-.hol-mega-intro h3 {
-  margin: 10px 0 8px;
-  font-size: 21px;
-}
-
-.hol-mega-view-all {
-  margin-top: 12px;
-}
-
-.hol-mega-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 100%;
-  padding: 8px;
-  gap: 5px;
-  box-sizing: border-box;
-}
-
-.hol-mega-item {
-  width: 100%;
-  min-width: 0;
-  min-height: 70px;
-  box-sizing: border-box;
-}
-
-.hol-mega-item-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-.hol-mega-footer {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-/* MOBILE CONSULTATION */
-
-.hol-mobile-consult {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-top: 15px;
-  padding: 15px;
-
-  background: #c62828;
-  color: #ffffff;
-
-  border-radius: 5px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
+@media (prefers-reduced-motion: reduce) {
+  .hol-header,
+  .hol-header *,
+  .hol-header *::before,
+  .hol-header *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

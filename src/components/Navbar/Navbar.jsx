@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import { FaInstagram } from "react-icons/fa";
-import { color } from "motion";
 
 const practices = [
   {
@@ -77,14 +76,9 @@ const Navbar = () => {
 
   return (
     <header className="hol-header">
-
-      {/* TOP CONTACT BAR */}
-
       <div className="hol-topbar">
         <div className="hol-container hol-topbar-inner">
-
           <div className="hol-topbar-left">
-
             <a href="tel:+918123838480">
               <span className="hol-top-icon">☎</span>
               +91 81238 38480
@@ -94,17 +88,14 @@ const Navbar = () => {
               <span className="hol-top-icon">✉</span>
               info@hariomlegal.in
             </a>
-
           </div>
 
           <div className="hol-topbar-right">
-
             <span className="hol-office-text">
               Bengaluru | Pune | Hyderabad | Chennai
             </span>
 
             <div className="hol-social-links">
-
               <a
                 href="https://www.linkedin.com/company/hari-om-legal/"
                 target="_blank"
@@ -120,67 +111,45 @@ const Navbar = () => {
                 rel="noreferrer"
                 aria-label="Instagram"
               >
-                <FaInstagram/>
+                <FaInstagram />
               </a>
-
             </div>
-
           </div>
-
         </div>
       </div>
 
-      {/* MAIN NAVIGATION */}
-
       <nav className="hol-navbar">
         <div className="hol-container hol-navbar-inner">
-
-          {/* LOGO */}
-
-          <Link
-            to="/"
-            className="hol-brand"
-            onClick={closeMenus}
-          >
+          <Link to="/" className="hol-brand" onClick={closeMenus}>
             <img
               src="/images/hari-om-legal-logo.png"
               alt="Hari Om Legal"
             />
           </Link>
 
-          {/* NAVIGATION LINKS */}
-
           <div
-            className={`hol-navigation ${
-              menuOpen ? "is-open" : ""
-            }`}
+            id="hol-navigation"
+            className={`hol-navigation ${menuOpen ? "is-open" : ""}`}
           >
-
             {navigation.slice(0, 2).map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 onClick={closeMenus}
                 className={`hol-nav-link ${
-                  location.pathname === item.path
-                    ? "is-active"
-                    : ""
+                  location.pathname === item.path ? "is-active" : ""
                 }`}
               >
                 {item.label}
               </Link>
             ))}
 
-            {/* OUR PRACTICES */}
-
             <div
               className={`hol-practice ${
                 practiceOpen ? "is-expanded" : ""
               }`}
             >
-
               <div className="hol-practice-trigger">
-
                 <button
                   type="button"
                   className={`hol-practice-button ${
@@ -193,28 +162,19 @@ const Navbar = () => {
                   Our Practices
 
                   <span className="hol-practice-arrow">
-                    <span></span>
+                    <span />
                   </span>
-
                 </button>
-
               </div>
 
-              {/* MEGA MENU */}
-
               <div className="hol-mega-menu">
-
                 <div className="hol-mega-content">
-
-                  {/* INTRO PANEL */}
-
                   <div className="hol-mega-intro">
-
                     <span className="hol-eyebrow">
                       OUR LEGAL EXPERTISE
                     </span>
 
-                    <h3 style={{color:"white"}}>
+                    <h3>
                       Comprehensive Legal
                       <span> Solutions</span>
                     </h3>
@@ -229,19 +189,14 @@ const Navbar = () => {
                       className="hol-mega-view-all"
                       onClick={closeMenus}
                     >
-                      Explore All Services
-                      <span>↗</span>
+                      Explore All Services <span>↗</span>
                     </Link>
-
                   </div>
 
-                  {/* PRACTICE CARDS */}
-
                   <div className="hol-mega-grid">
-
                     {practices.map((practice) => (
                       <Link
-                        key={practice.path}
+                        key={practice.number}
                         to={practice.path}
                         className={`hol-mega-item ${
                           location.pathname === practice.path
@@ -250,53 +205,32 @@ const Navbar = () => {
                         }`}
                         onClick={closeMenus}
                       >
-
                         <span className="hol-mega-number">
                           {practice.number}
                         </span>
 
                         <div className="hol-mega-item-content">
-
                           <h4>{practice.title}</h4>
-
                           <p>{practice.description}</p>
-
                         </div>
 
-                        <span className="hol-mega-item-arrow">
-                          ↗
-                        </span>
-
+                        <span className="hol-mega-item-arrow">↗</span>
                       </Link>
                     ))}
-
                   </div>
-
                 </div>
 
-                {/* MEGA MENU FOOTER */}
-
                 <div className="hol-mega-footer">
-
                   <span>
                     Professional. Strategic. Client Focused.
                   </span>
 
-                  <Link
-                    to="/contact"
-                    onClick={closeMenus}
-                  >
-                    Discuss Your Legal Requirements
-                    <span>↗</span>
+                  <Link to="/contact" onClick={closeMenus}>
+                    Discuss Your Legal Requirements <span>↗</span>
                   </Link>
-
                 </div>
-
               </div>
-
             </div>
-
-            {/* REMAINING NAVIGATION */}
 
             {navigation.slice(2).map((item) => (
               <Link
@@ -304,60 +238,44 @@ const Navbar = () => {
                 to={item.path}
                 onClick={closeMenus}
                 className={`hol-nav-link ${
-                  location.pathname === item.path
-                    ? "is-active"
-                    : ""
+                  location.pathname === item.path ? "is-active" : ""
                 }`}
               >
                 {item.label}
               </Link>
             ))}
 
-            {/* MOBILE CONSULTATION BUTTON */}
-
             <Link
               to="/book-consultation"
               className="hol-mobile-consult"
               onClick={closeMenus}
             >
-              Book a Consultation
-              <span>↗</span>
+              Book a Consultation <span>↗</span>
             </Link>
-
           </div>
 
-          {/* DESKTOP CONSULTATION BUTTON */}
-
-          <Link
-            to="/book-consultation"
-            className="hol-consult-button"
-          >
+          <Link to="/book-consultation" className="hol-consult-button">
             <span>Book a Consultation</span>
             <span className="hol-button-arrow">↗</span>
           </Link>
 
-          {/* MOBILE MENU BUTTON */}
-
           <button
             type="button"
-            className={`hol-menu-toggle ${
-              menuOpen ? "is-open" : ""
-            }`}
+            className={`hol-menu-toggle ${menuOpen ? "is-open" : ""}`}
             onClick={() => {
               setMenuOpen((prev) => !prev);
               setPracticeOpen(false);
             }}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-controls="hol-navigation"
             aria-expanded={menuOpen}
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            <span />
+            <span />
+            <span />
           </button>
-
         </div>
       </nav>
-
     </header>
   );
 };
