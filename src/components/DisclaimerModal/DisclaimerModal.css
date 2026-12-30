@@ -314,3 +314,76 @@
     transition: none;
   }
 }
+
+/* =========================================
+   DISCLAIMER MODAL IMPROVEMENTS
+========================================= */
+
+.hol-disclaimer-overlay {
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.hol-disclaimer-modal {
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+}
+
+.hol-disclaimer-header,
+.hol-disclaimer-intro,
+.hol-disclaimer-body,
+.hol-disclaimer-footer {
+  box-sizing: border-box;
+}
+
+.hol-disclaimer-body {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.hol-disclaimer-section {
+  scroll-margin-top: 12px;
+}
+
+.hol-disclaimer-actions button {
+  border-radius: 0;
+}
+
+.hol-disclaimer-decline:active,
+.hol-disclaimer-accept:active {
+  transform: translateY(1px);
+}
+
+.hol-disclaimer-brand {
+  min-width: 0;
+}
+
+.hol-disclaimer-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.hol-disclaimer-section p {
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  .hol-disclaimer-modal {
+    max-height: 92dvh;
+    width: 100%;
+  }
+
+  .hol-disclaimer-body {
+    overscroll-behavior-y: contain;
+  }
+
+  .hol-disclaimer-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .hol-disclaimer-actions {
+    grid-template-columns: 1fr;
+  }
+}

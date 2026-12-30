@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
@@ -43,38 +42,22 @@ function App() {
           <Route path="/our-practices" element={<PracticeAreas />} />
 
           {/* Dedicated Practice Area Pages */}
-         <Route path="/services/family-law" element={<FamilyLaw />} />
-         <Route
-  path="/services/civil-litigation"
-  element={<CivilLitigation />}
-/>
-<Route
-  path="/services/corporate-law"
-  element={<CorporateLaw />}
-/>
-<Route
-  path="/services/commercial-law"
-  element={<CommercialLaw />}
-/>
-<Route
-  path="/services/criminal-law"
-  element={<CriminalLaw />}
-/>
-<Route
-  path="/services/property-law"
-  element={<PropertyLaw />}
-/>
+          <Route path="/services/family-law" element={<FamilyLaw />} />
+          <Route
+            path="/services/civil-litigation"
+            element={<CivilLitigation />}
+          />
+          <Route path="/services/corporate-law" element={<CorporateLaw />} />
+          <Route path="/services/commercial-law" element={<CommercialLaw />} />
+          <Route path="/services/criminal-law" element={<CriminalLaw />} />
+          <Route path="/services/property-law" element={<PropertyLaw />} />
           {/* Existing Dynamic Practice Area Route */}
-          
 
           <Route path="/approach" element={<Approach />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/offices" element={<Offices />} />
           <Route path="/contact" element={<Contact />} />
-          <Route
-            path="/book-consultation"
-            element={<BookConsultation />}
-          />
+          <Route path="/book-consultation" element={<BookConsultation />} />
           <Route path="/team" element={<OurTeam />} />
         </Routes>
       </main>

@@ -23,6 +23,7 @@ const awards = [
     title: "Karnataka Educational Awards 2026",
     subtitle: "Excellence in Legal Services",
     icon: Trophy,
+    type: "image",
   },
   {
     id: 2,
@@ -30,6 +31,7 @@ const awards = [
     title: "Best Legal Mentor",
     subtitle: "Adv. Prabhu N. Savanur",
     icon: Medal,
+    type: "image",
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ const awards = [
     title: "Certificate of Recognition",
     subtitle: "Hari Om Legal",
     icon: Award,
+    type: "image",
   },
   {
     id: 4,
@@ -44,14 +47,16 @@ const awards = [
     title: "Award of Appreciation",
     subtitle: "Hari Om Legal",
     icon: ShieldCheck,
+    type: "image",
   },
   {
     id: 5,
-    image: "/images/trademark-certificate.jpg",
+    image: "/images/trademark-certificate.pdf",
     title: "Trade Mark Registration",
     subtitle: "Trade Mark No. 6199060 | Class 45",
     extra: "Registered on 27 November 2023",
     icon: Scale,
+    type: "pdf",
   },
 ];
 
@@ -59,10 +64,7 @@ const AwardsRecognition = () => {
   return (
     <section className="hol-awards" id="awards">
 
-      {/* Heading */}
-
       <div className="hol-awards-heading">
-
         <div className="hol-awards-eyebrow">
           <span></span>
           AWARDS & RECOGNITION
@@ -79,20 +81,13 @@ const AwardsRecognition = () => {
           A testament to our commitment to legal excellence,
           professional integrity and trusted client service.
         </p>
-
       </div>
 
-      {/* Main Section */}
-
       <div className="hol-awards-main">
-
-        {/* Left Legal Image */}
 
         <div className="hol-awards-visual">
           <div className="hol-awards-visual-overlay"></div>
         </div>
-
-        {/* Certificate Cards */}
 
         <div className="hol-awards-list">
 
@@ -104,11 +99,20 @@ const AwardsRecognition = () => {
 
                 <div className="hol-award-image-box">
 
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                  />
+                  {item.type === "pdf" ? (
+                    <iframe
+                      src={`${item.image}#toolbar=0&navpanes=0&scrollbar=0`}
+                      title={item.title}
+                      className="hol-award-pdf-preview"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                    />
+                  )}
 
                   <a
                     href={item.image}
@@ -147,8 +151,6 @@ const AwardsRecognition = () => {
         </div>
 
       </div>
-
-      {/* Bottom Red Accent */}
 
       <div className="hol-awards-bottom-accent"></div>
 

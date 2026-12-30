@@ -260,10 +260,14 @@ export default function Achievements() {
           </div>
 
           <div className="hol-ach-trademark-action">
-            <Link to="/contact">
-              Enquire Now <ArrowUpRight size={17} />
-            </Link>
-          </div>
+  <a
+    href="/images/trademark-certificate.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View Certificate <ArrowUpRight size={17} />
+  </a>
+</div>
         </div>
       </section>
 
